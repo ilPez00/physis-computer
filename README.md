@@ -1,19 +1,22 @@
 # physis-computer
 
-**Compute against the world — offline. No account, no network, no model; it abstains rather than guesses.**
+**A local, inspectable map of your codebase — not another AI reviewer.**
 
-**Linux x86_64 · latest release 1.9.1 · Apache-2.0 corpus**
+Physis observes files, symbols and structural relations, lets you inspect the source behind selected evidence, and exports a self-contained HTML map. Its deterministic path needs no model, account or network.
 
-> **[Download physis-computer 1.9.1](https://github.com/ilPez00/physis-computer/releases/tag/v1.9.1)** — full GUI: `physis`, `physis-hud`, `physis-gui`, `physis-overlay`; glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). The captures below are the 1.8.7 binaries; the surface they show is unchanged in 1.9.1.
+**Try it**
 
-> Controlled English, Italian and formal propositions with conditional,
-> replay-checked inference. See [LANGUAGE.md](LANGUAGE.md) and the offline
-> `language-loop.py` receipt runner. Earlier archives remain immutable; these
-> docs do not replace their bytes.
+```bash
+physis demo                          # reproduce the observe → change → verify loop
+physis computer .                   # inspect the repository in this directory
+physis export --html physis-world.html  # export a portable graph
+```
 
-> **Try it without installing:** the [live workbench](https://praxisweb.xyz/physis/workbench) runs the same observe pass over an uploaded repository — read-only, and the extracted copy is deleted within 30 minutes.
+**What it is not:** a complete runtime call graph, a semantic oracle, or a safe-to-merge certificate. Structural coverage is partial; an absent edge means “not established”, not “no dependency”. Run your compiler and project tests for behavioral correctness.
 
-> **No account. No network. No model. It still decides — and abstains rather than guess.**
+**[Download the free Linux x86_64 release 1.9.1](https://github.com/ilPez00/physis-computer/releases/tag/v1.9.1)** · glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). Includes `physis`, `physis-hud`, `physis-gui`, and `physis-overlay`.
+
+[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. The embedded desktop captures below are from v1.8.7; the downloadable release is v1.9.1.
 
 ![The desktop observing a repository and the local host](docs/demo/physis-gui-demo.gif)
 
