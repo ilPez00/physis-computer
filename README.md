@@ -4,7 +4,7 @@
 
 **Linux x86_64 · latest release 1.9.1 · Apache-2.0 corpus**
 
-> **[Download physis-computer 1.9.1](https://github.com/ilPez00/physis-next/releases/tag/v1.9.1)** — full GUI: `physis`, `physis-hud`, `physis-gui`, `physis-overlay`; glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). The captures below are the 1.8.7 binaries; the surface they show is unchanged in 1.9.1.
+> **[Download physis-computer 1.9.1](https://github.com/ilPez00/physis-computer/releases/tag/v1.9.1)** — full GUI: `physis`, `physis-hud`, `physis-gui`, `physis-overlay`; glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). The captures below are the 1.8.7 binaries; the surface they show is unchanged in 1.9.1.
 
 > Controlled English, Italian and formal propositions with conditional,
 > replay-checked inference. See [LANGUAGE.md](LANGUAGE.md) and the offline
