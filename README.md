@@ -14,9 +14,15 @@ physis export --html physis-world.html  # export a portable graph
 
 **What it is not:** a complete runtime call graph, a semantic oracle, or a safe-to-merge certificate. Structural coverage is partial; an absent edge means “not established”, not “no dependency”. Run your compiler and project tests for behavioral correctness.
 
+[![Release](https://img.shields.io/github/v/release/ilPez00/physis-computer?label=release)](https://github.com/ilPez00/physis-computer/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![glibc](https://img.shields.io/badge/glibc-%E2%89%A4%202.35-brightgreen)
+
 **[Download the free Linux x86_64 release 1.10.0](https://github.com/ilPez00/physis-computer/releases/tag/v1.10.0)** · glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). Includes `physis`, `physis-hud`, `physis-gui`, and `physis-overlay`.
 
 [Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. The embedded desktop captures below are from v1.8.7; the downloadable release is v1.10.0.
+
+**Watch:** [“The agent said it was done. Physis checked.”](https://github.com/ilPez00/physis-gate/blob/main/examples/treacherous-rename/demo.mp4) — a 72-second recorded run: a claim sealed before the edit, a missed call site caught by the pre-written tests, a receipted refusal, a repair. Every line comes from the run's `RUN.md`; rerun it yourself from the physis-gate repo.
 
 ![The desktop observing a repository and the local host](docs/demo/physis-gui-demo.gif)
 
