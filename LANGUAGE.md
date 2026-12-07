@@ -1,5 +1,10 @@
 # Controlled language perception
 
+**Documented target (operator directive, 2026-11-03): Physis should understand
+all natural English.** What follows is the current state, not the target — the
+measured gap is in `PHYSIS_REALITY.md`, and the grammar surface is in
+`crates/physis-language/README.md`.
+
 The qualified CLI and HUD can inspect a small, explicit semantic fragment without
 a generative model, network call, or account. The parser is
 `controlled:physis-language/1`, not GF or general natural-language understanding.

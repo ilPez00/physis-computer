@@ -4,6 +4,34 @@ All notable changes to **physis-computer** (the free, binary-only giveaway) are
 documented here. This file is staged into the public repository alongside the
 binaries; engine source is not — see the License section.
 
+## [1.10.0] — 2026-12-07
+
+The 1.10 line. This entry records the release; it summarizes a large merged
+window (1,000+ commits since 1.9.1) rather than cataloguing it — the
+authoritative change list is the engine's own change log, and this file only
+carries the giveaway packaging.
+
+### Merged in this window (branch themes since v1.9.1)
+- **Relate projection** — `physis export-relate` emits the world as a
+  deterministic Cypher 25 script (provenance, confidence, validity windows,
+  per-label uniqueness constraints enforced by Relate), plus a read-only
+  MCP query bridge (`physis serve --relate-store`, `physis.relate_query`).
+- **Workspace contract** — focus is one world event read identically by
+  CLI, HUD, GUI and MCP; the W4 workspace document saves pane trees and
+  mounts them in the GUI.
+- **Search legs, measured** — a doc-body leg lifts document hits to their
+  parent files; kind+label enrichment for the semantic leg. Query-time
+  semantic search was measured and disqualified (>15 min at 71k entities);
+  the index-time cache is recorded as load-bearing.
+- **GUI evidence gates** — the window and a click are measured (pixels),
+  not just claimed; the shared-focus line is proven drawn.
+- **Clearance verdict** — a second verdict explained without disclosing
+  the world; R5 navigation gate (proven not to write).
+
+### Gaps recorded, not hidden
+- [1.9.0] has no entry in this file. It is recorded as a gap; it is **not**
+  backfilled with guessed content. Earlier archives remain immutable.
+
 ## [1.9.1] — 2026-11-22
 
 The 1.9 line. This entry records the release; it summarizes a large merged

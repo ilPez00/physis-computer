@@ -14,9 +14,9 @@ physis export --html physis-world.html  # export a portable graph
 
 **What it is not:** a complete runtime call graph, a semantic oracle, or a safe-to-merge certificate. Structural coverage is partial; an absent edge means “not established”, not “no dependency”. Run your compiler and project tests for behavioral correctness.
 
-**[Download the free Linux x86_64 release 1.9.1](https://github.com/ilPez00/physis-computer/releases/tag/v1.9.1)** · glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). Includes `physis`, `physis-hud`, `physis-gui`, and `physis-overlay`.
+**[Download the free Linux x86_64 release 1.10.0](https://github.com/ilPez00/physis-computer/releases/tag/v1.10.0)** · glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). Includes `physis`, `physis-hud`, `physis-gui`, and `physis-overlay`.
 
-[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. The embedded desktop captures below are from v1.8.7; the downloadable release is v1.9.1.
+[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. The embedded desktop captures below are from v1.8.7; the downloadable release is v1.10.0.
 
 ![The desktop observing a repository and the local host](docs/demo/physis-gui-demo.gif)
 
@@ -522,8 +522,8 @@ On Linux x86_64 (64-bit):
 
 ```bash
 # 1. verify the release archive — every file, aborts on any mismatch
-tar -xzf physis-1.9.1-linux-x86_64.tar.gz
-cd physis-1.9.1-linux-x86_64
+tar -xzf physis-1.10.0-linux-x86_64.tar.gz
+cd physis-1.10.0-linux-x86_64
 sha256sum -c SHA256SUMS.txt
 ./install.sh                        # → ~/.local/bin (or: ./install.sh /usr/local/bin)
 
@@ -630,13 +630,19 @@ repository you know — the failing check, not the feature list, is the
 interesting part.
 
 
-## Verified 2026-11-21
+## Verified 2026-12-07
 
-Fresh public checkout/release, run on a clean host (pansa, 12-core Linux):
+On the 1.10.0 bytes above (built in the pinned Ubuntu 22.04 containers,
+glibc ≤ 2.35; host: air/omo):
 
-- Release `v1.9.1` archive + every bundled file: `sha256sum -c SHA256SUMS.txt` → all OK.
-- `physis demo`: stages 1–6 ran; stage-6 project checks PASS (change applied, behavior preserved, old path removed, public API unchanged, tests still cover target).
-- `physis q "how do I build a queue"`: answered with primitive citations.
-- Offline proof: same query under `unshare -rn` (no network) → answered, OFFLINE-OK.
+- Release archive + every bundled file: `sha256sum -c SHA256SUMS.txt` → all OK.
+- `physis demo --json`: PASS.
+- `physis q "how do I build a queue"`: answered with primitive citations
+  (`design.bounded-queue`, `rust.tokio-mpsc`, …).
+- Offline proof: same query under `strace -e trace=network` → 0 `connect`
+  calls, 0 `socket` calls.
+- Installer: scratch-prefix install over seeded dummy binaries → prior
+  binaries preserved as `.backup-<sha256>`, corpus installed (157
+  primitives), installed `physis --version` → 1.10.0.
 
 Method + full logs: portfolio audit verification log (private hub); reproduction commands in this README.

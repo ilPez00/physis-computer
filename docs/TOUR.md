@@ -1,8 +1,8 @@
-# The tour — twenty panes, in reading order
+# The tour — the panes, in reading order
 
 Every pane is wired, every claim is checkable. Where something is withheld
 (guesswork, unverified claims), the absence is stated — never hidden behind a
-sentence. Run `physis --version` (1.8.7) before you start; the binary is the
+sentence. Run `physis --version` (1.8.8) before you start; the binary is the
 document.
 
 Every key below is wired and reachable. Where a pane has a caveat, the caveat
@@ -142,7 +142,7 @@ Same snapshot, same verbs, a window instead of a terminal. Launch with
 |---|---|
 | `Ctrl+K` | Command box, focused with the previous line selected. |
 | `:`, then `Tab` | Cycles the verb table; without `:` Tab completes entity ids. |
-| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous visible tab (Simple honours its nine). |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous visible tab (Simple honours its five). |
 | `F` | Toggle sidebar focus. Plain keys stay quiet while a text field has focus. |
 | `O` | Observe now. |
 | `/` | Open search. |
