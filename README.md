@@ -1,5 +1,34 @@
 # physis-computer
 
+## Next release — v1.11.0 (candidate, 25 December 2026)
+
+**Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
+
+The current public archive and historical recordings below are unchanged. The following describes the upstream release candidate, not an available or independently qualified public download. Install instructions for the existing distribution remain below.
+
+| Surface | Candidate entry point |
+|---|---|
+| Native desktop / canvas | `physis-next --gui [world]` / `--canvas` |
+| Ribbon workbench | `physis-next --gui [world] --workbench` |
+| Terminal HUD | `physis-next --tui [world]` |
+| Browser world / graph / globe / ops | `physis-next --browser [world]` (loopback) |
+| Overlay | `physis-next --overlay [world]` |
+| Paper | `physis-next --paper [world]` |
+| CLI / MCP | `physis --help` / `physis serve --stdio` |
+| Surface discovery | `physis-next --faces` |
+
+Candidate architecture: 38 desktop tabs, 35 HUD tabs and 227 advertised MCP tools (December 23 smoke report). Browser faces include world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan and settings. Individual workflow parity is not yet certified.
+
+### Data and online operation
+
+The upstream connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Provider availability, terms, credentials and supported file formats vary; registry presence is not evidence that a live connection or GUI integration has passed. CelesTrak orbital elements alone are not live satellite positions. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
+
+### Release status
+
+The upstream v1.11.0 candidate passed CLI, MCP, HUD, headless GUI launch and browser startup smoke checks on 23 December. Real-display desktop workflows, per-surface acceptance, security sign-off, archive provenance and compatibility remain release gates. Cost reductions are not claimed: the latest intelligence-multiplier cost gate failed. A new archive will only be advertised after qualification. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+
+---
+
 **A local, inspectable map of your codebase — not another AI reviewer.**
 
 Physis observes files, symbols and structural relations, lets you inspect the source behind selected evidence, and exports a self-contained HTML map. Its deterministic path needs no model, account or network.
