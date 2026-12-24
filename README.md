@@ -35,6 +35,27 @@ Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, e
 
 The connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
 
+### Agentic configuration and use
+
+Physis ships a deterministic local engine: agents (OpenCode, Hermes, Cline, or your own harness) drive it through MCP — no model, account, or network is required for the core loop: **observe -> query/context -> propose -> approve -> act -> verify**.
+
+```bash
+# 1) Register the MCP server with your agent (stdio, local world):
+#    command: ./bin/physis  args: serve --stdio --path <world>
+# 2) Or call any tool from the shell:
+./bin/physis mcp physis.explore --path . --arg 'query=run_phase' --json
+./bin/physis mcp physis.context_stats --path . --arg 'query=run_phase' --arg budget=4000 --json
+./bin/physis mcp physis.process.preview --path . --arg 'package=<json>' --arg 'binding=<json>' --json
+```
+
+Configuration notes that matter:
+
+- **Transport**: `physis serve --stdio` for agents; `physis serve --http 127.0.0.1:19877` for browser/HUD. Loopback-only by default; workers that need the HTTP face bind the Tailscale IP and configure actor tokens (see Security below).
+- **Auth**: create `.physis-next/actors.json` (mode 600) mapping token -> `{actor, clearance}`. Classified worlds refuse HTTP without actors; non-loopback binds refuse without actors. Wrong/missing token -> 401; correct token -> 200. Secrets live in `.physis-next/secrets.json` (mode 600 files, 0700 dir), burn-on-read, never in the observation log.
+- **Embedder**: set `PHYSIS_EMBEDDER=rp` for deterministic lexical behaviour on small hosts; omit for the semantic embedder where installed.
+- **Authority**: tool output and model output are advisory. Mutations go through preview -> approve -> execute -> verify with content-hash pins; wrong-actor and stale-pin attempts refuse with reasons and write nothing.
+- **Discovery**: `physis mcp physis.describe --arg area=...` and `physis mcp physis.actions.here --arg id=<object>` list what applies to a selection and why.
+
 ### Watch (recordings bundled in this repository, `docs/demo/`)
 
 | Recording | What it shows |
