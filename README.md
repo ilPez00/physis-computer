@@ -35,6 +35,19 @@ Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, e
 
 The connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
 
+### Watch (recordings bundled in this repository, `docs/demo/`)
+
+| Recording | What it shows |
+|---|---|
+| [`physis-launch-trailer.mp4`](docs/demo/physis-launch-trailer.mp4) (24s) | Product trailer |
+| [`physis-world-flythrough.mp4`](docs/demo/physis-world-flythrough.mp4) (12s) | Worldspace flythrough |
+| [`physis-physical-loop.mp4`](docs/demo/physis-physical-loop.mp4) (13s) | Physical-loop demonstration |
+| [`physis-spreadsheets-demo.mp4`](docs/demo/physis-spreadsheets-demo.mp4) (27s) | Spreadsheet companion workflow |
+| [`from-hello-world-to-living-earth.gif`](docs/demo/from-hello-world-to-living-earth.gif) | Typed-world evolution |
+| [`neon-typed-world-model-evolution.gif`](docs/demo/neon-typed-world-model-evolution.gif) | World-model evolution visual |
+
+Recordings are demonstrations of the product surface, not benchmark evidence. Qualification evidence for this release lives in the upstream receipts (guarded CI 21/21, desktop pixel gate 9/9, linked-browser journey PASS, security smoke PASS).
+
 ### Release status
 
 v1.11.0-stable passed exact-pin guarded CI (21/21), clean-install checksum verification, desktop pixel-gate interaction and live security controls. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.

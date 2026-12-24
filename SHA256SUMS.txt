@@ -171,9 +171,15 @@ d2af23b4a2d47fea3fe07bd17c2fbe14007f9f380e8b09abe4f7f90c38ea57e5  ./corpus/rust/
 a0f1aeb32dc1e687dacecebec14d3552ef09838aa7c88505f8560938342c8fdb  ./corpus/rust/tracing.prim
 b3915bb09fe43722bf5c4cb8b30ebede93193d7b7a1433ac5aad5303cb71a3e5  ./corpus/rust/traits.prim
 f2d36864f52ccef8ee61e9fdfb8e4d7a5f06b0b5c580b0278a3c4c9a285a7c95  ./docs/CHANGELOG.md
+c46936621d7ef3839bedc8882bbb4dd1892be7427785cb22de561e8ee0f95ecd  ./docs/demo/from-hello-world-to-living-earth.gif
+beb6592b9c1cf8548a1ed03854d4ec40ceb7680dca7c842e3b8a84699a343046  ./docs/demo/neon-typed-world-model-evolution.gif
 7c54f7567e0cb9b9f225c725c3754ded515e91c46554bfcc32af8fb6adce683f  ./docs/demo/physis-gui-demo-1.8.0.mp4
 8ebbc300047b0898f1c50384673b6d8e95cd2795933e08207e64c630eb8fc439  ./docs/demo/physis-gui-demo.gif
 ac3d94eabc601f27cdb950cb494e17c384a90f70242c17c475e9ce6a738add0f  ./docs/demo/physis-gui-demo.mp4
+d32dc92202b9c6531b4ed571dfa52fa3266a26dec9a92e91e0f4562a34db1753  ./docs/demo/physis-launch-trailer.mp4
+19560e2cff2bdde5542e288fb81aa9378b7f7114ab330fafd316afb45814071e  ./docs/demo/physis-physical-loop.mp4
+4585391ade95772018c6947d41a335e4973ee4333ebd2b908b85eb23e2087df4  ./docs/demo/physis-spreadsheets-demo.mp4
+fa3fa7f84ea0730806807757af252e3a7ddf175bf1ac6b9a3cc51b66e2d0cdbb  ./docs/demo/physis-world-flythrough.mp4
 e68065f1ac0bfa184b3ec5637992be6edc69e7da227109a3c9b67ec091f93957  ./docs/demo/README.md
 98afea65792e1801b8dd224da237f78f21e37f2736fa2b7cbfda92604968d78f  ./docs/demo/shock-pack.cast
 b96a5072a6abe8eb946e01761508fd1e02332250159b66773fe58626e94f8188  ./docs/demo/social-preview.png
@@ -185,4 +191,4 @@ e1e22bb6e9d904cc7cba04e74f8fc69839c45723d90e71812e9a84757355c186  ./install.sh
 ada41ebf5c8021ad4e72686e2ce61b39b6920a3dd774b75197a9dbdb311e6452  ./language-loop.py
 3271d33aa72b246f5968d3fde672e72e83f0c8aa274aa715564313807e0065c0  ./LANGUAGE.md
 ae0fa80e696c87d45b83b2be2efc4a5f63c030fd993f8c5b586f7c28b56f306f  ./LICENSE
-f42d45c0d5602b9f7c5aaf21d245f82bd0510ca770be3ae61a26c587582f6c6b  ./README.md
+4f2e64dd7aa844e6947adbc58ccad2a446e84a8791a3de42296a6cce3cb2bffe  ./README.md
