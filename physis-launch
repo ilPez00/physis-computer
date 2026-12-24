@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# physis-launch — one graphical entry point for every installed surface.
+# Usage:
+#   physis-launch [--world DIR]            open the native desktop GUI
+#   physis-launch --hud [--world DIR]      terminal HUD
+#   physis-launch --browser [--port N]     browser workbench (loopback engine)
+#   physis-launch --overlay | --paper | --field | --worldspace
+#   physis-launch --demo                   observe bundled corpus copy, then GUI
+#   physis-launch --check                  verify binaries + print versions
+#   physis-launch --agent-setup            write agent MCP snippets (see AGENT-SETUP.md)
+# Resolution order: $PHYSIS_BIN_DIR, directory of this script, ~/.local/bin.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+for d in "${PHYSIS_BIN_DIR:-}" "$HERE/bin" "$HERE" "$HOME/.local/bin" "$HOME/physis/bin"; do
+  [ -n "$d" ] && [ -x "$d/physis" ] && BIN_DIR="$d" && break
+done
+: "${BIN_DIR:?physis-launch: no physis binary found (set PHYSIS_BIN_DIR or run install.sh)}"
+WORLD=""; MODE=gui; PORT=18977
+while [ $# -gt 0 ]; do case "$1" in
+  --world) WORLD="$2"; shift 2 ;;
+  --port) PORT="$2"; shift 2 ;;
+  --hud|--tui) MODE=hud; shift ;;
+  --browser) MODE=browser; shift ;;
+  --overlay) MODE=overlay; shift ;;
+  --paper) MODE=paper; shift ;;
+  --field) MODE=field; shift ;;
+  --worldspace) MODE=worldspace; shift ;;
+  --demo) MODE=demo; shift ;;
+  --check) MODE=check; shift ;;
+  --agent-setup) MODE=agentsetup; shift ;;
+  *) WORLD="$1"; shift ;;
+esac; done
+[ -n "$WORLD" ] || WORLD="$PWD"
+case "$MODE" in
+  check)
+    for b in physis physis-gui physis-hud physis-overlay physis-field physis-paper physis-service physis-world; do
+      if [ -x "$BIN_DIR/$b" ]; then printf 'OK  %s  ' "$b"; "$BIN_DIR/$b" --version 2>&1 | head -1 || echo '(present, no --version)'; else echo "MISSING  $b"; fi
+    done ;;
+  agentsetup) exec "$BIN_DIR/physis" mcp physis.agent_setup --path "$WORLD" --json 2>/dev/null || echo "agent setup: see AGENT-SETUP.md in this package (generator tool unavailable in this binary)" ;;
+  demo)
+    DEMO_DIR="$(mktemp -d /tmp/physis-demo.XXXXXX)"
+    cp -r "$HERE/../corpus" "$DEMO_DIR/corpus" 2>/dev/null || cp -r "$HERE/corpus" "$DEMO_DIR/corpus"
+    "$BIN_DIR/physis" observe "$DEMO_DIR/corpus" --path "$DEMO_DIR" >/dev/null 2>&1 || true
+    exec "$BIN_DIR/physis-gui" --path "$DEMO_DIR" ;;
+  hud) exec "$BIN_DIR/physis-hud" --path "$WORLD" ;;
+  overlay) exec "$BIN_DIR/physis-overlay" --path "$WORLD" ;;
+  paper) exec "$BIN_DIR/physis-paper" --path "$WORLD" ;;
+  field) exec "$BIN_DIR/physis-field" --path "$WORLD" ;;
+  worldspace) exec "$BIN_DIR/physis-world" --path "$WORLD" ;;
+  browser)
+    echo "browser: http://127.0.0.1:$PORT/ui/world (loopback engine; configure actors.json for classified worlds)"
+    exec "$BIN_DIR/physis" serve --http "127.0.0.1:$PORT" --path "$WORLD" ;;
+  *) exec "$BIN_DIR/physis-gui" --path "$WORLD" ;;
+esac

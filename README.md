@@ -31,6 +31,13 @@ This repository is the binary distribution of [physis-next](https://github.com/i
 
 Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan, settings. Per-surface acceptance journeys are tracked in the upstream `GUI_ACCEPTANCE_RESULTS.json` (currently NOT_RUN per screen — presence is not certified parity).
 
+### Install, requirements, quickstart, agents
+
+- [QUICKSTART.md](QUICKSTART.md) — graphical first run (demo world, surfaces, five-minute loop), Windows/WSL note, agent setup.
+- [REQUIREMENTS.md](REQUIREMENTS.md) — platform (Linux x86_64; Windows via WSL2), runtime dependencies, disk/memory floor, agent hosts.
+- Launchers: `physis-launch` (shell) and `physis-launch.bat` (Windows surface map) sit beside `install.sh`.
+- Agent snippets generator: `./agent-setup.py --bin-dir ./bin --world <path> --out <dir>` writes OpenCode/Hermes/generic MCP configs + a 0600 actors example. See "Agentic configuration and use" above.
+
 ### Data and online operation
 
 The connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
