@@ -1,12 +1,24 @@
 # physis-computer
 
-## Next release — v1.11.0 (candidate, 25 December 2026)
+## Release — v1.11.0 (qualified candidate, 25 December 2026)
 
 **Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
 
-The current public archive and historical recordings below are unchanged. The following describes the upstream release candidate, not an available or independently qualified public download. Install instructions for the existing distribution remain below.
+This repository is the binary distribution of [physis-next](https://github.com/ilPez00/physis-next). Binaries in `bin/` are built from the qualified source pin below; source is not included here.
 
-| Surface | Candidate entry point |
+| Item | Value |
+|---|---|
+| Source pin | `d625cd15b5eb081b65832074ff97e636b6307816` (tag `v1.11.0-stable`) |
+| Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
+| Archive sha256 | `2c82df05e4920cef92885eeb4c52d98c5566c57276f1779a01562fa3c0b79906` |
+| Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
+| MCP catalogue | 233 defined / 231 advertised tools |
+| Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
+| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world` (`physis-world` is the Worldspace viewport; it does not implement `--version`, every other binary reports `1.11.0`) |
+| Desktop qualification | GUI pixel gate 9/9 on the installed candidate (interactive XTEST click), Air Hyprland seat launch verified |
+| Security smoke | Non-loopback bind without actors refused; classified world without actors refused; token ladder 401/401/200 verified live |
+
+| Surface | Entry point |
 |---|---|
 | Native desktop / canvas | `physis-next --gui [world]` / `--canvas` |
 | Ribbon workbench | `physis-next --gui [world] --workbench` |
@@ -17,15 +29,15 @@ The current public archive and historical recordings below are unchanged. The fo
 | CLI / MCP | `physis --help` / `physis serve --stdio` |
 | Surface discovery | `physis-next --faces` |
 
-Candidate architecture: 38 desktop tabs, 35 HUD tabs and 227 advertised MCP tools (December 23 smoke report). Browser faces include world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan and settings. Individual workflow parity is not yet certified.
+Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan, settings. Per-surface acceptance journeys are tracked in the upstream `GUI_ACCEPTANCE_RESULTS.json` (currently NOT_RUN per screen — presence is not certified parity).
 
 ### Data and online operation
 
-The upstream connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Provider availability, terms, credentials and supported file formats vary; registry presence is not evidence that a live connection or GUI integration has passed. CelesTrak orbital elements alone are not live satellite positions. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
+The connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
 
 ### Release status
 
-The upstream v1.11.0 candidate passed CLI, MCP, HUD, headless GUI launch and browser startup smoke checks on 23 December. Real-display desktop workflows, per-surface acceptance, security sign-off, archive provenance and compatibility remain release gates. Cost reductions are not claimed: the latest intelligence-multiplier cost gate failed. A new archive will only be advertised after qualification. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+v1.11.0-stable passed exact-pin guarded CI (21/21), clean-install checksum verification, desktop pixel-gate interaction and live security controls. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
 
 ---
 

@@ -1,0 +1,40 @@
+physis-computer — licence for the executables
+=============================================
+
+This file covers the binaries in this package: `physis`, `physis-hud`,
+`physis-gui` and `physis-overlay`.
+
+They are proprietary and are licensed, not sold. The engine source is not part
+of this package and is not licensed here.
+
+You may:
+
+- run these executables on any machine you control, for any purpose;
+- keep copies for your own use;
+- redistribute the executables unmodified, together with this package and these
+  licence files.
+
+You may not:
+
+- reverse engineer, decompile, disassemble or otherwise attempt to derive the
+  engine's source from the executables;
+- modify the executables, or distribute a modified version;
+- redistribute the executables on their own, without this file and the rest of
+  the package, or present them as your own product.
+
+Everything else in this package — the interview corpus (`corpus/*.prim`), the
+documentation, the installer and the helper scripts — is licensed under the
+Apache License 2.0 in `LICENSE`. Where the Apache licence and this file disagree
+about a binary, this file governs the binary; where a term is not stated here,
+`README.md` under "License" applies.
+
+No warranty. The executables are provided "as is", without warranty of any kind.
+Where a jurisdiction does not allow that exclusion, the minimum permitted
+warranty applies.
+
+This file restates the terms already published in `README.md` under "License"
+for the release that contains it. It is the same grant, stated once, in a file
+that travels with the binaries. It is not legal advice and has not been reviewed
+by counsel; a review is expected before the next release.
+
+Copyright (c) 2026 the Physis authors.
