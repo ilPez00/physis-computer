@@ -1,9 +1,10 @@
-staged_from=7bcf1d821aa1b92409b24441c8b3c3e4eb0fba0b
+staged_from=ce886ab5b1e70d34db478b3f7bb1ccc1bf73a032
 staged_state=clean
 engine_source=private (not included, by decision)
-qualification=Omo guarded CI 21/21 PASS (fullci18, receipt sha256 1f693d35)
-linux_archive_sha256=2fb85cd45e8e06b9d0a24cf3a9a79ff6ca167c3134bdafd97ac0264354223e97
+qualification=canonical main merge; Omo guarded CI 21/21 PASS (fullci19b at 20ca87bba, receipt sha256 05d8d928)
+linux_archive_sha256=7d1b6618c934477e9c51d1d46dd4277617aa3a387da60a5b3c734513f70ed6d2
 linux_build=bookworm container (max GLIBC_2.35)
-windows_zip_sha256=ed507fa86ab2198dd809ea76c0e7afffd97f75beb8c2f24c312ee4bd39b90e0a
-windows_build=x86_64-pc-windows-gnu cross from Omo, Wine-verified (all 8 --version + observe/query/MCP loop)
-tag=v1.11.0
+windows_zip_sha256=a3b89d81957c69f63e53d1c481db6f257f18367b3f6c477b9cebd0abf849ab16
+windows_build=x86_64-pc-windows-gnu cross, Wine-verified
+sbom_components=670 (sha256 69033ae9, at ce886ab5b)
+tag=v1.11.1

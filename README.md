@@ -1,6 +1,6 @@
 # physis-computer
 
-## Release — v1.11.0 (qualified candidate, 25 December 2026)
+## Release — v1.11.1 (canonical convergence, 25 December 2026)
 
 **Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
 
@@ -8,9 +8,9 @@ This repository is the binary distribution of [physis-next](https://github.com/i
 
 | Item | Value |
 |---|---|
-| Source pin | `7bcf1d821aa1b92409b24441c8b3c3e4eb0fba0b` (tag `v1.11.0`) |
+| Source pin | `ce886ab5b1e70d34db478b3f7bb1ccc1bf73a032` on canonical `main` (tag `v1.11.1`; qualified candidate `20ca87bba`) |
 | Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
-| Archive sha256 | Linux `2fb85cd45e8e06b9d0a24cf3a9a79ff6ca167c3134bdafd97ac0264354223e97` · Windows zip `ed507fa86ab2198dd809ea76c0e7afffd97f75beb8c2f24c312ee4bd39b90e0a` |
+| Archive sha256 | Linux `7d1b6618c934477e9c51d1d46dd4277617aa3a387da60a5b3c734513f70ed6d2` · Windows zip `a3b89d81957c69f63e53d1c481db6f257f18367b3f6c477b9cebd0abf849ab16` |
 | Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
 | MCP catalogue | 233 defined / 231 advertised tools |
 | Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
@@ -84,7 +84,7 @@ Recordings are demonstrations of the product surface, not benchmark evidence. Qu
 
 ### Release status
 
-v1.11.0-stable passed exact-pin guarded CI (21/21), clean-install checksum verification, desktop pixel-gate interaction and live security controls. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+v1.11.1 passed exact-pin guarded CI (21/21 at the merge candidate), clean-install checksum verification, desktop pixel-gate interaction and live security controls. Main now contains the qualified lineage and all research deliverables (see upstream CONVERGENCE_REPORT.md). Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
 
 ---
 
