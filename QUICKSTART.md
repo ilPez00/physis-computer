@@ -4,7 +4,7 @@
 
 Linux: `./install.sh` (verifies checksums, copies binaries + corpus; keep `.backup-<sha>` files to roll back).
 
-Windows: install WSL2 with Ubuntu, copy this package into the WSL filesystem, run `./install.sh` there. `physis-launch.bat` documents the surface mapping; bare-Windows execution of Linux binaries is not supported.
+Windows: run `install.bat` (copies `bin-windows/` to `%LOCALAPPDATA%\Programs\Physis`). Native engine/MCP/HUD verified under Wine; native GUI verified to launch/version, full interaction qualification on bare Windows pending — WSL2 + Linux binaries remain the fully verified GUI path.
 
 ## 2. First run — pick a surface
 

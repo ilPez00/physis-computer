@@ -8,13 +8,13 @@ This repository is the binary distribution of [physis-next](https://github.com/i
 
 | Item | Value |
 |---|---|
-| Source pin | `d625cd15b5eb081b65832074ff97e636b6307816` (tag `v1.11.0-stable`) |
+| Source pin | `7bcf1d821aa1b92409b24441c8b3c3e4eb0fba0b` (tag `v1.11.0`) |
 | Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
-| Archive sha256 | `2c82df05e4920cef92885eeb4c52d98c5566c57276f1779a01562fa3c0b79906` |
+| Archive sha256 | Linux `2fb85cd45e8e06b9d0a24cf3a9a79ff6ca167c3134bdafd97ac0264354223e97` · Windows zip `ed507fa86ab2198dd809ea76c0e7afffd97f75beb8c2f24c312ee4bd39b90e0a` |
 | Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
 | MCP catalogue | 233 defined / 231 advertised tools |
 | Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
-| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world` (`physis-world` is the Worldspace viewport; it does not implement `--version`, every other binary reports `1.11.0`) |
+| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world` (all 8 report `1.11.0` via `--version`, Linux and Windows) |
 | Desktop qualification | GUI pixel gate 9/9 on the installed candidate (interactive XTEST click), Air Hyprland seat launch verified |
 | Security smoke | Non-loopback bind without actors refused; classified world without actors refused; token ladder 401/401/200 verified live |
 
@@ -33,6 +33,7 @@ Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, e
 
 ### Install, requirements, quickstart, agents
 
+- [CONFIGURATION.md](CONFIGURATION.md) — agent-readable use & configuration for every workflow (start here)
 - [QUICKSTART.md](QUICKSTART.md) — graphical first run (demo world, surfaces, five-minute loop), Windows/WSL note, agent setup.
 - [REQUIREMENTS.md](REQUIREMENTS.md) — platform (Linux x86_64; Windows via WSL2), runtime dependencies, disk/memory floor, agent hosts.
 - Launchers: `physis-launch` (shell) and `physis-launch.bat` (Windows surface map) sit beside `install.sh`.

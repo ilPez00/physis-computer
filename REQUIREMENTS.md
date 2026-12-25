@@ -3,7 +3,7 @@
 ## Platform
 
 - **Linux x86_64** (glibc ≤ 2.35: Ubuntu 22.04+, Debian 12+, RHEL 9+). Binaries are statically linked Rust builds except system graphics libraries used by the GUI (OpenGL/Wayland/X11 via mesa — present on any desktop Linux).
-- **Windows**: no native .exe build is shipped in v1.11.0. Use WSL2 (Debian/Ubuntu) and run the Linux binaries + `physis-launch.bat` shim guidance in QUICKSTART.md. The `.bat` launcher exists for surface parity; it does not make Linux binaries runnable on bare Windows.
+- **Windows x86_64**: native binaries ship in `bin-windows/` (all 8 surfaces, Wine-verified: versions, observe/query loop, MCP tools/list = 231). Install with `install.bat`. GUI/Worldspace on bare Windows are binary-present but not interaction-qualified on real hardware yet; WSL2 remains the fully verified path.
 - **macOS**: not a qualified platform for v1.11.0 (no verified build). Do not assume compatibility.
 
 ## Runtime dependencies (no root, no package manager)
