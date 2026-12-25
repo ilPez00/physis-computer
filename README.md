@@ -1,6 +1,6 @@
 # physis-computer
 
-## Release — v1.11.1 (canonical convergence, 25 December 2026)
+## Release — v1.11.2 (browser journey fixes, 25 December 2026)
 
 **Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
 
@@ -8,9 +8,9 @@ This repository is the binary distribution of [physis-next](https://github.com/i
 
 | Item | Value |
 |---|---|
-| Source pin | `ce886ab5b1e70d34db478b3f7bb1ccc1bf73a032` on canonical `main` (tag `v1.11.1`; qualified candidate `20ca87bba`) |
+| Source pin | `ffe4682ebb0089656dca9e2819c5e7dc53e74706` on canonical `main` (tag `v1.11.2`) |
 | Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
-| Archive sha256 | Linux `7d1b6618c934477e9c51d1d46dd4277617aa3a387da60a5b3c734513f70ed6d2` · Windows zip `a3b89d81957c69f63e53d1c481db6f257f18367b3f6c477b9cebd0abf849ab16` |
+| Archive sha256 | Linux `f09653d55f895d01eec6fb3f32cc4b808507c8ea8372164ebccbf40a3a86531b` · Windows zip `73f4461a53604776ecbf5fc4d293532799f6558fc8bf3bee08b6ff095b58c72b` |
 | Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
 | MCP catalogue | 233 defined / 231 advertised tools |
 | Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
@@ -84,7 +84,7 @@ Recordings are demonstrations of the product surface, not benchmark evidence. Qu
 
 ### Release status
 
-v1.11.1 passed exact-pin guarded CI (21/21 at the merge candidate), clean-install checksum verification, desktop pixel-gate interaction and live security controls. Main now contains the qualified lineage and all research deliverables (see upstream CONVERGENCE_REPORT.md). Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+v1.11.2 fixes real browser defects found by journey tests: world→globe context propagation and stale assistant answers are discarded/cleared on selection, cut and connection changes. Guarded CI 21/21 stages PASS at this pin; clean-install checksums verified. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
 
 ---
 
