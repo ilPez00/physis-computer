@@ -74,6 +74,11 @@ Configuration notes that matter:
 | [`physis-spreadsheets-demo.mp4`](docs/demo/physis-spreadsheets-demo.mp4) (27s) | Spreadsheet companion workflow |
 | [`from-hello-world-to-living-earth.gif`](docs/demo/from-hello-world-to-living-earth.gif) | Typed-world evolution |
 | [`neon-typed-world-model-evolution.gif`](docs/demo/neon-typed-world-model-evolution.gif) | World-model evolution visual |
+| [`physis-technical-demo.mp4`](docs/demo/physis-technical-demo.mp4) (150s) | Full technical demonstration |
+| [`physis-launch-vertical.mp4`](docs/demo/physis-launch-vertical.mp4) (42s) | Vertical launch cut |
+| [`physis-launch-x.mp4`](docs/demo/physis-launch-x.mp4) (42s) | Launch cut (X format) |
+| [`theatre.mp4`](docs/demo/theatre.mp4) (16s) | Theatre/geography ribbon capture |
+| [`globe.png`](docs/demo/globe.png) · [`map.png`](docs/demo/map.png) · [`isometric.png`](docs/demo/isometric.png) · [`globe-hover.png`](docs/demo/globe-hover.png) · [`sources.png`](docs/demo/sources.png) | Theatre projections + source catalogue captures |
 
 Recordings are demonstrations of the product surface, not benchmark evidence. Qualification evidence for this release lives in the upstream receipts (guarded CI 21/21, desktop pixel gate 9/9, linked-browser journey PASS, security smoke PASS).
 
