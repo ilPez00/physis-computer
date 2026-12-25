@@ -1,10 +1,10 @@
-staged_from=ffe4682ebb0089656dca9e2819c5e7dc53e74706
+staged_from=f5403b5b9eb4e916a4b6d2038455313069caa7d0
 staged_state=clean
 engine_source=private (not included, by decision)
-qualification=Omo guarded CI 21/21 stages PASS at ffe4682eb (fullci20; provenance_after FAIL only because a docs commit landed mid-run in the shared checkout — code tree identical)
-linux_archive_sha256=f09653d55f895d01eec6fb3f32cc4b808507c8ea8372164ebccbf40a3a86531b
+qualification=Omo guarded CI 21/21 PASS provenance PASS (fullci21 at f5403b5b9, receipt sha256 89c73956)
+linux_archive_sha256=22f036ce0babd2e4f6b7566fbff16c6caed07df7e3c8299eb694de402b11ee6b
 linux_build=bookworm container (max GLIBC_2.35)
-windows_zip_sha256=73f4461a53604776ecbf5fc4d293532799f6558fc8bf3bee08b6ff095b58c72b
+windows_zip_sha256=a81b3723118ac7f8f959670614a3b9ea8388f567c1af6375c188225e2bc5d8c3
 windows_build=x86_64-pc-windows-gnu cross, Wine-verified
-sbom_components=670 (sha256 25de2aa8, at ffe4682eb)
-tag=v1.11.2
+sbom_components=670 (sha256 6ede487b, at f5403b5b9)
+tag=v1.11.3

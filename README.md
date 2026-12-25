@@ -1,6 +1,6 @@
 # physis-computer
 
-## Release — v1.11.2 (browser journey fixes, 25 December 2026)
+## Release — v1.11.3 (context meta-cap, 25 December 2026)
 
 **Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
 
@@ -8,9 +8,9 @@ This repository is the binary distribution of [physis-next](https://github.com/i
 
 | Item | Value |
 |---|---|
-| Source pin | `ffe4682ebb0089656dca9e2819c5e7dc53e74706` on canonical `main` (tag `v1.11.2`) |
+| Source pin | `f5403b5b9eb4e916a4b6d2038455313069caa7d0` on canonical `main` (tag `v1.11.3`) |
 | Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
-| Archive sha256 | Linux `f09653d55f895d01eec6fb3f32cc4b808507c8ea8372164ebccbf40a3a86531b` · Windows zip `73f4461a53604776ecbf5fc4d293532799f6558fc8bf3bee08b6ff095b58c72b` |
+| Archive sha256 | Linux `22f036ce0babd2e4f6b7566fbff16c6caed07df7e3c8299eb694de402b11ee6b` · Windows zip `a81b3723118ac7f8f959670614a3b9ea8388f567c1af6375c188225e2bc5d8c3` |
 | Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
 | MCP catalogue | 233 defined / 231 advertised tools |
 | Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
@@ -84,7 +84,7 @@ Recordings are demonstrations of the product surface, not benchmark evidence. Qu
 
 ### Release status
 
-v1.11.2 fixes real browser defects found by journey tests: world→globe context propagation and stale assistant answers are discarded/cleared on selection, cut and connection changes. Guarded CI 21/21 stages PASS at this pin; clean-install checksums verified. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+v1.11.3 caps explore metadata (orientation+receipts) at budget/4 so evidence survives small budgets — code recall @400 tokens doubled in D0 sweep (2/10→4/10, same cost). Guarded CI 21/21 PASS (provenance PASS) at this pin; clean-install checksums verified. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
 
 ---
 
