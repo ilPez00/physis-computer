@@ -1,14 +1,20 @@
-# Physis Computer v1.11.0 — graphical quickstart (no terminal required after install)
+# Physis Computer v1.11.4 — quickstart
 
 ## 1. Install (once)
 
-Linux: `./install.sh` (verifies checksums, copies binaries + corpus; keep `.backup-<sha>` files to roll back).
+**Linux release archive:** extract the tarball, then run these commands from its extracted directory:
 
-Windows: run `install.bat` (copies `bin-windows/` to `%LOCALAPPDATA%\Programs\Physis`). Native engine/MCP/HUD verified under Wine; native GUI verified to launch/version, full interaction qualification on bare Windows pending — WSL2 + Linux binaries remain the fully verified GUI path.
+```bash
+sha256sum --strict -c SHA256SUMS.txt
+bash install.sh
+"$HOME/.local/bin/physis" --version
+```
+
+**Windows release ZIP:** extract it and run `bin-windows\physis-gui.exe`, or run `bin-windows\physis.exe --version` in a command prompt. The ZIP does not contain `install.bat`. For that installer, get the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.4); it copies the executables to `%LOCALAPPDATA%\Programs\Physis`. Version/help was spot-checked under Wine; native desktop interaction remains unverified.
 
 ## 2. First run — pick a surface
 
-- **Desktop GUI (recommended first run):** double-click the desktop launcher created by install, or run `physis-launch` — pick **Demo world** first: it observes the bundled corpus into a scratch world and opens the GUI there. Nothing in your real folders is touched.
+- **Linux archive:** create a new folder for your first world and open it with `"$HOME/.local/bin/physis-gui" --path /path/to/new-world`. The archive has no graphical shortcut installer and no corpus. If using the distribution tree, `./physis-launch --demo` opens a scratch copy of its corpus.
 - **Your own code/docs:** `physis-launch --world /path/to/project` (GUI), `--hud`, `--browser`, `--overlay`, `--paper`, `--field`, `--worldspace`.
 - **Files to know:** `~/.local/bin/physis*` (binaries), `<world>/.physis-next/` (observations, snapshot cache, actors/secrets with strict modes).
 
@@ -23,6 +29,7 @@ Windows: run `install.bat` (copies `bin-windows/` to `%LOCALAPPDATA%\Programs\Ph
 ## 4. Agents (OpenCode / Hermes / MCP clients)
 
 ```bash
+# Run from the distribution tree; pass bin-windows when configuring Windows.
 ./agent-setup.py --bin-dir ./bin --world /path/to/project --out ./agent-config
 # copies opencode.mcp.json / hermes.physis.json / mcp-servers.json snippets
 # and writes .physis-next/actors.example.json (0600, placeholder tokens)
@@ -34,4 +41,4 @@ Replace placeholder tokens, merge the snippet into your agent config, restart th
 
 - Offline by default: no provider is contacted until you press an explicit refresh (Theatre USGS/GDACS) or run an ingest command.
 - Classified worlds refuse HTTP without actor tokens; non-loopback binds refuse without actors.
-- Uninstall/rollback: reinstall the previous package version; your worlds under `.physis-next/` are untouched by the binary installer.
+- Linux archive rollback: run `bash install.sh --rollback legacy` from the extracted archive to restore the previous launchers, or `bash install.sh --uninstall` to remove managed launchers. Pass the original destination if customized. World data is retained. The Windows ZIP is portable; keep the prior extracted copy for rollback.
