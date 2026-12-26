@@ -1,10 +1,10 @@
-# Physis Computer v1.11.0 — requirements
+# Physis Computer v1.11.4 — requirements
 
 ## Platform
 
-- **Linux x86_64** (glibc ≤ 2.35: Ubuntu 22.04+, Debian 12+, RHEL 9+). Binaries are statically linked Rust builds except system graphics libraries used by the GUI (OpenGL/Wayland/X11 via mesa — present on any desktop Linux).
-- **Windows x86_64**: native binaries ship in `bin-windows/` (all 8 surfaces, Wine-verified: versions, observe/query loop, MCP tools/list = 231). Install with `install.bat`. GUI/Worldspace on bare Windows are binary-present but not interaction-qualified on real hardware yet; WSL2 remains the fully verified path.
-- **macOS**: not a qualified platform for v1.11.0 (no verified build). Do not assume compatibility.
+- **Linux x86_64**: glibc 2.35 or newer. Desktop surfaces also need working X11 or Wayland and graphics drivers.
+- **Windows x86_64**: nine native executables ship under `bin-windows/`. Extract the ZIP and use the executables directly; `install.bat` is in the tagged distribution tree. Wine smoke is not native Windows desktop acceptance. WSL2 is an alternative environment, not a separately qualified GUI release.
+- **macOS**: no qualified build.
 
 ## Runtime dependencies (no root, no package manager)
 

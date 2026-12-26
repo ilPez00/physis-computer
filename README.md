@@ -6,28 +6,29 @@
 
 This repository is the binary distribution of [physis-next](https://github.com/ilPez00/physis-next). Binaries in `bin/` are built from the qualified source pin below; source is not included here.
 
+**Download v1.11.4:** [Linux x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-linux-x86_64.tar.gz) · [Windows x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-windows-x86_64.zip) · [Quickstart](QUICKSTART.md). The Windows ZIP contains executables only; use the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.4) for `install.bat`, launchers, and corpus.
+
 | Item | Value |
 |---|---|
 | Source pin | `d1aefee66f753399183e8f07f8f45e3499fdb5aa` on canonical `main` (tag `v1.11.4`) |
-| Guarded CI | 21/21 PASS, provenance PASS (Omo host, exact-pin receipt sha256 `46039ece…09bd627`) |
+| Guarded CI | 21/21 PASS, clean provenance ([Omo exact-pin receipt](https://github.com/ilPez00/physis-next/blob/main/research/loops/results/steam-readiness-ci-d1aefee66.txt), SHA-256 `db6a79c4…e29b3c65`) |
 | Archive sha256 | Linux `14c98c56a4359e4681d232a46c84a6bd5c83c00b840538d0a35c126dfbe2fe96` · Windows zip `3a452dc02917c4ae87dbd68dd5cf44ca9ac94c831785e444c97bb6c6249c7395` |
 | Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
 | MCP catalogue | 233 defined / 231 advertised tools |
 | Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
-| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world`, plus optional `physis-platform-server` (all 9 report `1.11.4` via `--version`, Linux and Windows) |
+| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world`, plus optional `physis-platform-server` (use `--help` for the platform server) |
 | Desktop qualification | GUI pixel gate 9/9 on the installed candidate (interactive XTEST click), Air Hyprland seat launch verified |
 | Security smoke | Non-loopback bind without actors refused; classified world without actors refused; token ladder 401/401/200 verified live |
 
 | Surface | Entry point |
 |---|---|
-| Native desktop / canvas | `physis-next --gui [world]` / `--canvas` |
-| Ribbon workbench | `physis-next --gui [world] --workbench` |
-| Terminal HUD | `physis-next --tui [world]` |
-| Browser world / graph / globe / ops | `physis-next --browser [world]` (loopback) |
-| Overlay | `physis-next --overlay [world]` |
-| Paper | `physis-next --paper [world]` |
+| Native desktop / canvas | `physis-gui --path /path/to/world` |
+| Ribbon workbench | `physis-gui --workbench --path /path/to/world` |
+| Terminal HUD | `physis-hud --path /path/to/world` |
+| Browser world / graph / globe / ops | `physis serve --http 127.0.0.1:19877 --path /path/to/world` |
+| Overlay | `physis-overlay --path /path/to/world` |
+| Paper | `physis-gui --paper --path /path/to/world` |
 | CLI / MCP | `physis --help` / `physis serve --stdio` |
-| Surface discovery | `physis-next --faces` |
 
 Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan, settings. Per-surface acceptance journeys are tracked in the upstream `GUI_ACCEPTANCE_RESULTS.json` (currently NOT_RUN per screen — presence is not certified parity).
 
@@ -35,7 +36,7 @@ Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, e
 
 - [CONFIGURATION.md](CONFIGURATION.md) — agent-readable use & configuration for every workflow (start here)
 - [QUICKSTART.md](QUICKSTART.md) — graphical first run (demo world, surfaces, five-minute loop), Windows/WSL note, agent setup.
-- [REQUIREMENTS.md](REQUIREMENTS.md) — platform (Linux x86_64; Windows via WSL2), runtime dependencies, disk/memory floor, agent hosts.
+- [REQUIREMENTS.md](REQUIREMENTS.md) — Linux and Windows x86_64 requirements and qualification limits.
 - Launchers: `physis-launch` (shell) and `physis-launch.bat` (Windows surface map) sit beside `install.sh`.
 - Agent snippets generator: `./agent-setup.py --bin-dir ./bin --world <path> --out <dir>` writes OpenCode/Hermes/generic MCP configs + a 0600 actors example. See "Agentic configuration and use" above.
 
@@ -84,9 +85,11 @@ Recordings are demonstrations of the product surface, not benchmark evidence. Qu
 
 ### Release status
 
-v1.11.4 unifies the engine version across workspace, binaries, archives and docs (80 owned packages agree; `physis --version` reports 1.11.4), and ships `physis-platform-server` as the 9th binary. Guarded CI 21/21 PASS (provenance PASS); clean-install checksums verified. Hosted GitHub Actions currently fails pre-step (entitlement), local guarded CI is the gate — see upstream CURRENT.md. Formal legal/security sign-off and Steam qualification remain operator gates. Cost reductions are not claimed: the intelligence-multiplier cost gate failed on the main lane and has not been re-run on this candidate. See [Releases](https://github.com/ilPez00/physis-computer/releases) for published downloads.
+v1.11.4 aligns the engine and release versions and ships `physis-platform-server` as the ninth binary. Guarded local CI passed 21/21. GitHub Actions jobs did not start because of an account billing or spending-limit block. Full native Windows interaction remains unverified. The D0 cost gate remains failed; no token savings are claimed.
 
 ---
+
+## Earlier walkthroughs and examples
 
 **A local, inspectable map of your codebase — not another AI reviewer.**
 
@@ -104,11 +107,8 @@ physis export --html physis-world.html  # export a portable graph
 
 [![Release](https://img.shields.io/github/v/release/ilPez00/physis-computer?label=release)](https://github.com/ilPez00/physis-computer/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![glibc](https://img.shields.io/badge/glibc-%E2%89%A4%202.35-brightgreen)
 
-**[Download the free Linux x86_64 release 1.10.0](https://github.com/ilPez00/physis-computer/releases/tag/v1.10.0)** · glibc ≤ 2.35 (Ubuntu 22.04, Debian 12, RHEL 9+). Includes `physis`, `physis-hud`, `physis-gui`, and `physis-overlay`.
-
-[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. The embedded desktop captures below are from v1.8.7; the downloadable release is v1.10.0.
+[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. Embedded desktop captures below are historical, from v1.8.7.
 
 **Watch:** [“The agent said it was done. Physis checked.”](https://github.com/ilPez00/physis-gate/blob/main/examples/treacherous-rename/demo.mp4) — a 72-second recorded run: a claim sealed before the edit, a missed call site caught by the pre-written tests, a receipted refusal, a repair. Every line comes from the run's `RUN.md`; rerun it yourself from the physis-gate repo.
 
@@ -121,7 +121,7 @@ physis export --html physis-world.html  # export a portable graph
 *The captioned walkthrough (56 s, the 1.8.7 release binary): observe, search,
 compile, the host joining the same world, the notebook, the editor, and the
 receipt that says what changed. `docs/demo/physis-gui-demo-1.8.0.mp4`. No cuts,
-no synthetic frames — every pixel is the binary you download.*
+no synthetic frames — captured from that historical binary.*
 
 *33 seconds of the 1.8.7 release binary on a virtual display: the graph over a
 repository, the notebook, the live host inventory (172 services, 420 processes
