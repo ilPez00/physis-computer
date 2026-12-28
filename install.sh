@@ -73,7 +73,7 @@ if [ "$DRY_RUN" = 1 ]; then
     echo "[dry-run] destination:      $DEST"
     echo "[dry-run] binary source:    $BIN_SRC"
     echo "[dry-run] plan: verify every file against $MANIFEST, then copy"
-    for executable in physis physis-hud physis-gui physis-overlay; do
+    for executable in physis physis-hud physis-gui physis-overlay physis-paper physis-service physis-next; do
         if [ ! -f "$BIN_SRC/$executable" ]; then
             echo "[dry-run] missing $executable in $BIN_SRC — is this a complete download?" >&2
             exit 1
@@ -150,7 +150,7 @@ require_listed() {
     done < <(find "$path" -type f -print0)
 }
 
-for executable in physis physis-hud physis-gui physis-overlay; do
+for executable in physis physis-hud physis-gui physis-overlay physis-paper physis-service physis-next; do
     require_listed "$BIN_SRC/$executable"
 done
 require_listed "$CORPUS_SRC"
@@ -182,7 +182,7 @@ require_listed "$LICENCE_APACHE"
 require_listed "$LICENCE_BINARY"
 
 mkdir -p "$DEST"
-for executable in physis physis-hud physis-gui physis-overlay; do
+for executable in physis physis-hud physis-gui physis-overlay physis-paper physis-service physis-next; do
     if [ ! -f "$BIN_SRC/$executable" ]; then
         echo "missing $executable in $BIN_SRC — is this a complete download?" >&2
         exit 1

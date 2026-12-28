@@ -1,143 +1,51 @@
 # physis-computer
 
-## Release — v1.11.4 (version unification + platform server, 26 December 2026)
+## Release — v1.11.6 (process comparison + world inspector, 28 December 2026)
 
 **Physis is a computer for typed worlds:** observe code, documents, machines and external data; inspect evidence, rules and changes; plan, act and verify against the same world. The deterministic local path remains available offline; networking and language models are optional, explicit capabilities.
 
-This repository is the binary distribution of [physis-next](https://github.com/ilPez00/physis-next). Binaries in `bin/` are built from the qualified source pin below; source is not included here.
+This repository is the binary distribution of [physis-next](https://github.com/ilPez00/physis-next). Binaries in `bin/` are built from the qualified source pin in BUILD.txt; source is not included here.
 
-**Download v1.11.4:** [Linux x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-linux-x86_64.tar.gz) · [Windows x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-windows-x86_64.zip) · [Quickstart](QUICKSTART.md). The Windows ZIP contains executables only; use the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.4) for `install.bat`, launchers, and corpus.
+**Download v1.11.6:** [Linux x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-linux-x86_64.tar.gz) · [Windows x86_64](https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-windows-x86_64.zip) · [Quickstart](QUICKSTART.md). The Windows ZIP contains executables only; use the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.6) for `install.bat`, launchers, and corpus.
 
-| Item | Value |
-|---|---|
-| Source pin | `d1aefee66f753399183e8f07f8f45e3499fdb5aa` on canonical `main` (tag `v1.11.4`) |
-| Guarded CI | 21/21 PASS, clean provenance ([Omo exact-pin receipt](https://github.com/ilPez00/physis-next/blob/main/research/loops/results/steam-readiness-ci-d1aefee66.txt), SHA-256 `db6a79c4…e29b3c65`) |
-| Archive sha256 | Linux `14c98c56a4359e4681d232a46c84a6bd5c83c00b840538d0a35c126dfbe2fe96` · Windows zip `3a452dc02917c4ae87dbd68dd5cf44ca9ac94c831785e444c97bb6c6249c7395` |
-| Architecture | 39 native desktop tabs, 35 HUD tabs (22 shared), 19 browser routes |
-| MCP catalogue | 233 defined / 231 advertised tools |
-| Ingestion layers | 22 declared (16 remote connectors + file/table/mail/pdf/auto + platform catalog) |
-| Binaries | `physis`, `physis-gui`, `physis-hud`, `physis-overlay`, `physis-field`, `physis-paper`, `physis-service`, `physis-world`, plus optional `physis-platform-server` (use `--help` for the platform server) |
-| Desktop qualification | GUI pixel gate 9/9 on the installed candidate (interactive XTEST click), Air Hyprland seat launch verified |
-| Security smoke | Non-loopback bind without actors refused; classified world without actors refused; token ladder 401/401/200 verified live |
+**Compute against the world — offline. No account, no network, no model; it abstains rather than guesses.**
 
-| Surface | Entry point |
-|---|---|
-| Native desktop / canvas | `physis-gui --path /path/to/world` |
-| Ribbon workbench | `physis-gui --workbench --path /path/to/world` |
-| Terminal HUD | `physis-hud --path /path/to/world` |
-| Browser world / graph / globe / ops | `physis serve --http 127.0.0.1:19877 --path /path/to/world` |
-| Overlay | `physis-overlay --path /path/to/world` |
-| Paper | `physis-gui --paper --path /path/to/world` |
-| CLI / MCP | `physis --help` / `physis serve --stdio` |
+**Linux x86_64 · version 1.11.6 · Apache-2.0 corpus**
 
-Browser faces: world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan, settings. Per-surface acceptance journeys are tracked in the upstream `GUI_ACCEPTANCE_RESULTS.json` (currently NOT_RUN per screen — presence is not certified parity).
+> Controlled English, Italian and formal propositions with conditional,
+> replay-checked inference. See [LANGUAGE.md](LANGUAGE.md) and the offline
+> `language-loop.py` receipt runner. Earlier archives remain immutable; these
+> docs do not replace their bytes.
 
-### Install, requirements, quickstart, agents
+> **Try it without installing:** the [live workbench](https://praxisweb.xyz/physis/workbench) runs the same observe pass over an uploaded repository — read-only, and the extracted copy is deleted within 30 minutes.
 
-- [CONFIGURATION.md](CONFIGURATION.md) — agent-readable use & configuration for every workflow (start here)
-- [QUICKSTART.md](QUICKSTART.md) — graphical first run (demo world, surfaces, five-minute loop), Windows/WSL note, agent setup.
-- [REQUIREMENTS.md](REQUIREMENTS.md) — Linux and Windows x86_64 requirements and qualification limits.
-- Launchers: `physis-launch` (shell) and `physis-launch.bat` (Windows surface map) sit beside `install.sh`.
-- Agent snippets generator: `./agent-setup.py --bin-dir ./bin --world <path> --out <dir>` writes OpenCode/Hermes/generic MCP configs + a 0600 actors example. See "Agentic configuration and use" above.
-
-### Data and online operation
-
-The connector registry declares USGS earthquakes, GDACS events, Open-Meteo weather, ECB foreign exchange, World Bank, SEC EDGAR, NOAA SWPC, Crossref, CelesTrak orbital elements, Eurostat, OpenFDA, UN Comtrade, GLEIF, PubMed and local text/table/mail/PDF ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache. No cloud account is required for offline operation.
-
-### Agentic configuration and use
-
-Physis ships a deterministic local engine: agents (OpenCode, Hermes, Cline, or your own harness) drive it through MCP — no model, account, or network is required for the core loop: **observe -> query/context -> propose -> approve -> act -> verify**.
-
-```bash
-# 1) Register the MCP server with your agent (stdio, local world):
-#    command: ./bin/physis  args: serve --stdio --path <world>
-# 2) Or call any tool from the shell:
-./bin/physis mcp physis.explore --path . --arg 'query=run_phase' --json
-./bin/physis mcp physis.context_stats --path . --arg 'query=run_phase' --arg budget=4000 --json
-./bin/physis mcp physis.process.preview --path . --arg 'package=<json>' --arg 'binding=<json>' --json
-```
-
-Configuration notes that matter:
-
-- **Transport**: `physis serve --stdio` for agents; `physis serve --http 127.0.0.1:19877` for browser/HUD. Loopback-only by default; workers that need the HTTP face bind the Tailscale IP and configure actor tokens (see Security below).
-- **Auth**: create `.physis-next/actors.json` (mode 600) mapping token -> `{actor, clearance}`. Classified worlds refuse HTTP without actors; non-loopback binds refuse without actors. Wrong/missing token -> 401; correct token -> 200. Secrets live in `.physis-next/secrets.json` (mode 600 files, 0700 dir), burn-on-read, never in the observation log.
-- **Embedder**: set `PHYSIS_EMBEDDER=rp` for deterministic lexical behaviour on small hosts; omit for the semantic embedder where installed.
-- **Authority**: tool output and model output are advisory. Mutations go through preview -> approve -> execute -> verify with content-hash pins; wrong-actor and stale-pin attempts refuse with reasons and write nothing.
-- **Discovery**: `physis mcp physis.describe --arg area=...` and `physis mcp physis.actions.here --arg id=<object>` list what applies to a selection and why.
-
-### Watch (recordings bundled in this repository, `docs/demo/`)
-
-| Recording | What it shows |
-|---|---|
-| [`physis-launch-trailer.mp4`](docs/demo/physis-launch-trailer.mp4) (24s) | Product trailer |
-| [`physis-world-flythrough.mp4`](docs/demo/physis-world-flythrough.mp4) (12s) | Worldspace flythrough |
-| [`physis-physical-loop.mp4`](docs/demo/physis-physical-loop.mp4) (13s) | Physical-loop demonstration |
-| [`physis-spreadsheets-demo.mp4`](docs/demo/physis-spreadsheets-demo.mp4) (27s) | Spreadsheet companion workflow |
-| [`from-hello-world-to-living-earth.gif`](docs/demo/from-hello-world-to-living-earth.gif) | Typed-world evolution |
-| [`neon-typed-world-model-evolution.gif`](docs/demo/neon-typed-world-model-evolution.gif) | World-model evolution visual |
-| [`physis-technical-demo.mp4`](docs/demo/physis-technical-demo.mp4) (150s) | Full technical demonstration |
-| [`physis-launch-vertical.mp4`](docs/demo/physis-launch-vertical.mp4) (42s) | Vertical launch cut |
-| [`physis-launch-x.mp4`](docs/demo/physis-launch-x.mp4) (42s) | Launch cut (X format) |
-| [`theatre.mp4`](docs/demo/theatre.mp4) (16s) | Theatre/geography ribbon capture |
-| [`globe.png`](docs/demo/globe.png) · [`map.png`](docs/demo/map.png) · [`isometric.png`](docs/demo/isometric.png) · [`globe-hover.png`](docs/demo/globe-hover.png) · [`sources.png`](docs/demo/sources.png) | Theatre projections + source catalogue captures |
-
-Recordings are demonstrations of the product surface, not benchmark evidence. Qualification evidence for this release lives in the upstream receipts (guarded CI 21/21, desktop pixel gate 9/9, linked-browser journey PASS, security smoke PASS).
-
-### Release status
-
-v1.11.4 aligns the engine and release versions and ships `physis-platform-server` as the ninth binary. Guarded local CI passed 21/21. GitHub Actions jobs did not start because of an account billing or spending-limit block. Full native Windows interaction remains unverified. The D0 cost gate remains failed; no token savings are claimed.
-
----
-
-## Earlier walkthroughs and examples
-
-**A local, inspectable map of your codebase — not another AI reviewer.**
-
-Physis observes files, symbols and structural relations, lets you inspect the source behind selected evidence, and exports a self-contained HTML map. Its deterministic path needs no model, account or network.
-
-**Try it**
-
-```bash
-physis demo                          # reproduce the observe → change → verify loop
-physis computer .                   # inspect the repository in this directory
-physis export --html physis-world.html  # export a portable graph
-```
-
-**What it is not:** a complete runtime call graph, a semantic oracle, or a safe-to-merge certificate. Structural coverage is partial; an absent edge means “not established”, not “no dependency”. Run your compiler and project tests for behavioral correctness.
-
-[![Release](https://img.shields.io/github/v/release/ilPez00/physis-computer?label=release)](https://github.com/ilPez00/physis-computer/releases/latest)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-
-[Try the browser workbench](https://praxisweb.xyz/physis/workbench) — read-only repository observation. Embedded desktop captures below are historical, from v1.8.7.
-
-**Watch:** [“The agent said it was done. Physis checked.”](https://github.com/ilPez00/physis-gate/blob/main/examples/treacherous-rename/demo.mp4) — a 72-second recorded run: a claim sealed before the edit, a missed call site caught by the pre-written tests, a receipted refusal, a repair. Every line comes from the run's `RUN.md`; rerun it yourself from the physis-gate repo.
+> **No account. No network. No model. It still decides — and abstains rather than guess.**
 
 ![The desktop observing a repository and the local host](docs/demo/physis-gui-demo.gif)
 
 <a href="docs/demo/physis-gui-demo-1.8.0.mp4">
-  <img src="docs/demo/social-preview.png" width="640" alt="The 1.8.7 desktop: the graph over a repository, the notebook, the live host, and a change receipt — Linux x86_64, no network, no model">
+  <img src="docs/demo/social-preview.png" width="640" alt="The desktop: the graph over a repository, the notebook, the live host, and a change receipt — Linux x86_64, no network, no model">
 </a>
 
-*The captioned walkthrough (56 s, the 1.8.7 release binary): observe, search,
-compile, the host joining the same world, the notebook, the editor, and the
-receipt that says what changed. `docs/demo/physis-gui-demo-1.8.0.mp4`. No cuts,
-no synthetic frames — captured from that historical binary.*
+*The captioned walkthrough (56 s, recorded on the 1.8.0 binary — the surface it
+shows is unchanged in 1.8.8): observe, search, compile, the host joining the
+same world, the notebook, the editor, and the receipt that says what changed.
+`docs/demo/physis-gui-demo-1.8.0.mp4`. No cuts, no synthetic frames — every
+pixel is a released binary.*
 
-*33 seconds of the 1.8.7 release binary on a virtual display: the graph over a
-repository, the notebook, the live host inventory (172 services, 420 processes
-on the machine that recorded it), and a re-observe receipt — `flash +1 nodes ·
--0 nodes · ~3 re-claimed` — after a file changed. No narration, no synthetic
-frames: every pixel is the binary in `dist/`.*
+*14 seconds of the desktop on a virtual display: the graph over a repository,
+the notebook, the live host inventory, and a re-observe receipt after a file
+changed. `docs/demo/physis-gui-demo.mp4`. No narration, no synthetic frames.*
 
 > **The shock in a terminal, 18 seconds:**
 > [`docs/demo/shock-pack.cast`](docs/demo/shock-pack.cast) — the three
 > commands below, recorded from a **fresh install of the public archive**:
 > a cited answer, an abstention, and the engine changing a world and checking
-> its own work. Every frame is the binary you download. Play it with
+> its own work. This is a historical recording, not the new binary. Play it with
 > `asciinema play docs/demo/shock-pack.cast`, or just run the three.
 
 Free as in free beer: the binaries are gratis, and the
-valuable engine lives in physis-next (private — this repo is its public release).
+valuable engine lives in [physis-next](https://github.com/ilPez00/physis-next).
 This repo exists so you can run the receipts before
 you buy the engine — that is the whole funnel. Every
 decision below was made by a deterministic program
@@ -145,8 +53,8 @@ with **zero learned parameters**, in sub-0.1 ms, with
 no account, no network and no model. The network part
 is checkable after install —
 `strace -f -e trace=network physis q "how do I build a queue" 2>&1 | grep -c connect`
-prints `0`. That `0` was re-measured on 2026-10-25 against the published
-1.8.7 archive — a fresh extract, a clean `$HOME`, strace 7.2: `physis q`,
+prints `0`. That `0` was re-measured on 2026-11-01 against this 1.8.8 archive —
+a fresh extract, a clean `$HOME`, strace 7.2: `physis q`,
 `physis demo`, `physis computer .`, `physis quiz kubernetes`,
 `physis cheat --track rust` and `physis-hud --snapshot` each print `0`
 connects. The original receipt is the release plan's step 5
@@ -195,19 +103,6 @@ COMMANDS
 
 No signup, no model download, no telemetry. Three binaries (CLI, TUI, GUI).
 
-
-> **TL;DR — 90 seconds.** The current Physis engine as a free offline release: a typed
-> world model of your codebase. `physis demo` runs a 7-stage observe→act→verify loop with
-> checks; `physis q "…"` answers with citations to primitives and abstains when it cannot;
-> `physis-gui` opens the desktop. No account, no network, no model in the binary.
-> **Evidence (2026-11-21, fresh release download on a clean host):** every SHA-256 verifies;
-> the demo's checks pass; the same query answers correctly inside an empty network namespace
-> (`unshare -rn`) — offline is measured, not claimed. Try without installing:
-> [live workbench](https://praxisweb.xyz/physis/workbench). Lineage: this repo is the public
-> release of the active engine (physis-next, private); [physis-core](https://github.com/ilPez00/physis-core)
-> is the open Apache-2.0 research crate; [physis-pro](https://github.com/ilPez00/physis-pro)
-> is the legacy 2025 engine. Full map: [profile](https://github.com/ilPez00/ilPez00).
-
 ## Three commands
 
 After `./install.sh`, from any directory — not a Physis checkout, no account,
@@ -222,10 +117,46 @@ physis computer .                            # your own tree: the candidates, th
 The rest of this page is those three commands' output, and the receipt behind
 each number in it.
 
-## What's new in 1.8.6
+## What's new in 1.11.0 (the change-infrastructure line)
 
-Four more ways to ask the same world a question, plus one backup that is off
-until you ask for it:
+A change is now a first-class object: **RealityPatch v0** carries what was
+selected, believed, requested, pinned and verified; the CLI and MCP run the same
+patch and saga verbs, and an **earned-autonomy** ladder (L0–L5) is computed from
+recorded work rather than configured. The **workbench contract** pins the six
+typed structs the GUI composes, with R1's Contract lens rendering the live UI
+state as those structs. Two deterministic engines landed beside it: the **P20
+projector** (learned replay scored against its referee on dated data) and
+**P32 analogy** (structural correspondence over mechanism signatures, with the
+incorrect-equivalence rate as the headline metric). Dependency surfaces now
+separate certain dependents from withheld MAY_CALL candidates. Full entry:
+[docs/CHANGELOG.md](docs/CHANGELOG.md).
+
+## What's new in 1.8.8 (carried into 1.10.0)
+
+The machine keeps a typed record of what happened — and the desktop shows it.
+
+```bash
+physis trace list                   # every run as one record: nested spans,
+physis trace show <id>              #   timing, errors, and the scores
+physis fixture list                 # the runs that did not succeed ...
+physis fixture replay <id>          # ... and whether the failure still reproduces
+physis compile "…" --research       # exploration budget (100k), receipt kept
+```
+
+`trace` and `fixture` are new; every `physis solve` writes the first, and a
+failed run leaves the second, so a failure becomes a case you can re-run rather
+than a story you retype. The MCP surface grows with them —
+`physis.trace`, `physis.fixture`, `physis.fixture.replay` — to **85 tool
+definitions, 83 advertised** (58 on the native tier).
+
+The desktop carries the same evidence: a **Traces tab**, a **Fleet cockpit**
+over your aion nodes, an **Architect tab** that answers from the interview
+corpus with a visible budget and no model, a horizontal tab bar, a directory
+bar with recent trees, right-click menus on graph nodes and notebook cells, and
+a chatbox that shows the **assembled packet** rather than a token count. Simple
+mode is five tabs; advanced is 25.
+
+The query surface from 1.8.6 is still here:
 
 ```bash
 physis export --html world.html     # the observed world as ONE self-contained
@@ -285,7 +216,7 @@ same.
 physis-computer — first run
 
 1. THE WORLD
-   14 files, 2 dirs → 82 entities, 105 relations
+   14 files, 2 dirs → 83 entities, 106 relations
 
 2. THE BUSIEST SYMBOLS HERE
     12 edges  symbol:src/client.rs::request
@@ -316,13 +247,13 @@ physis-computer — first run
 
 4. WHAT AN AGENT WOULD RECEIVE
    task: "what is this codebase and where do I start"
-   7 objects · 119/800 tok · 0 omitted · strategies bm25+graph
+   8 objects · 188/800 tok · 0 omitted · strategies bm25+graph
    embedder random-projection (semantic: false)
      [symbol] symbol:src/error.rs::is_retryable — rank 0 (fused 0.033)
-     [file] file:src/error.rs — rank 1 (fused 0.032)
+     [file] file:src/error.rs — rank 1 (fused 0.031)
      [file] file:src/timeout.rs — rank 2 (fused 0.016)
      [file] file:Cargo.toml — rank 3 (fused 0.016)
-     [file] file:src/auth.rs — rank 4 (fused 0.016)
+     [file] file:src/auth.rs — rank 4 (fused 0.015)
 
 5. NEXT
      physis-hud                 the full TUI: graph, notebook, editor, cognition
@@ -358,6 +289,32 @@ Paired bench, same model (`gemma4:e2b`), same tasks, same engine
 - The kill conditions were registered before the run (hit, identical text, no
   model regression, honest saved-token count): 0 of 16 checks killed.
 
+## What the tokensave experiment measured
+
+A frozen protocol — a fixture with deliberate decoys, five visible and five
+evaluator-held tasks, a hashed manifest, and a promotion gate registered before
+the run (`research/product/tokensave/`) — ran the same ten tasks under two arms:
+the agent with the licensed MCP only, and the agent with its own `read`/`grep`.
+Only complete provider-reported tokens counted; bytes were recorded, never
+promoted.
+
+| arm | correctness | provider tokens | tool output bytes |
+|---|---|---|---|
+| MCP | 8/10 | 122,366 | 59,036 |
+| native | 10/10 | 64,831 | 15,015 |
+
+The token-saving claim was **not earned**, and it is published as a loss.
+Payload size, not call count, is the cost: calls were comparable while tool
+output was 3.9× larger. A second probe of compact display moved the median by
+−5.6%, inside single-run variance.
+
+What survived is narrower and still measured: a byte-stable prefix pays when
+the provider caches it (87.82% DeepSeek hits, 4.1× cheaper input), a 3-tool
+surface reaches parity while a 7-tool one cost +72.6% across a four-turn
+session, and accuracy was 28/30 with the stack against 30/30 without. Every
+number, including the two that cost us the claim, is in
+[`docs/TOKEN_SAVINGS.md`](https://github.com/ilPez00/physis-next/blob/main/docs/TOKEN_SAVINGS.md).
+
 ## The 30-second tour
 
 There is no splash screen. `physis demo` extracts a 14-file fixture
@@ -369,8 +326,8 @@ Revision hashes are fresh per run; counts are stable:
 physis demo — change the world, deterministically
 
 stage 1 — OBSERVE
-   85 entities, 119 relations
-   revision: 1e0e1b3
+   88 entities, 122 relations
+   revision: 4186199
 
 stage 2 — ASK
    goal: "change timeout handling without breaking callers"
@@ -380,47 +337,64 @@ stage 3 — PLAN FROM THE WORLD
    callers: 4 (send_a, send_b, send_c, main) — CALLS …::request
    tests: 3 (request_test_a, request_test_b, request_test_c) — CALLS …::request
    depends on: symbol:src/client.rs::retry, symbol:src/client.rs::timeout, symbol:src/client.rs::metrics, symbol:src/client.rs::log
-   context packet: 326/800 tok · random-projection · semantic: false
+   context packet: 429/800 heuristic tok · random-projection · semantic: false
+   budget utilization: 53.6%
+   selected evidence (id — compiler reason):
+     [file] file:src/client.rs — rank 0 (fused 0.030)
+     [symbol] symbol:src/client.rs::timeout — rank 1 (fused 0.016)
+   heuristic units are not API tokens or billing measurements
+
+stage 3b — BOUNDED SOURCE EXPANSION (snapshot Git revision 4186199)
+   SOURCE_OBJECTS 1 FRESH 1 STALE 0 TRUNCATED 0 UNOBSERVED 0
+   BUDGET used 797/800 truncated:true
 
 stage 4 — ACT (canonical write path)
-   edit src/client.rs: rename timeout → deadline
-   wrote file:src/client.rs (1182 bytes) → +15 observations, revision a57b7c9
+   edit src/client.rs: replace zero-duration timeout with configured deadline
+   wrote file:src/client.rs (1209 bytes) → +18 observations, revision eb47ae3
    added symbols: ["deadline"]
    removed symbols: ["timeout"]
 
 stage 5 — RE-OBSERVE
-   revision: a57b7c9
+   revision: eb47ae3
    +1 file:src/client.rs --DEFINES--> symbol:src/client.rs::deadline
+   +1 symbol:src/client.rs::deadline --CALLS--> symbol:src/config.rs::default
    +1 symbol:src/client.rs::request --CALLS--> symbol:src/client.rs::deadline
    -1 file:src/client.rs --DEFINES--> symbol:src/client.rs::timeout
    -1 symbol:src/client.rs::request --CALLS--> symbol:src/client.rs::timeout
 
 stage 6 — VERIFY
    [PASS] request CALLS deadline (change applied)
+   [PASS] deadline passes configured timeout (source check)
    [PASS] request CALLS retry (behavior preserved)
    [PASS] request CALLS metrics (behavior preserved)
    [PASS] request CALLS log (behavior preserved)
    [PASS] request no longer CALLS timeout (old path removed)
    [PASS] send_a still CALLS request (public API unchanged)
    [PASS] request_test_a still CALLS request (tests still cover target)
+   [PASS] bounded source expansion shows request body
+   [PASS] bounded source expansion shows Timer implementation
+   [PASS] source expansions have fresh hashes at observed Git revision
    project tests (executed: cargo test)
    baseline: pass — test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
    after: pass — test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
    constraint: PASS · blast radius: NONE · tests: PASS
 
 stage 7 — MEMORY
-   remembered in revision a57b7c9
-     210 world write|src/client.rs bytes:1182
-     225 memory memory:demo.a57b7c9 text=physis demo · outcome=renamed timeout→deadline in src/client.rs; constraint=PASS
+   remembered in revision eb47ae3
+     215 world write|src/client.rs bytes:1209
+     233 memory memory:demo.eb47ae3 text=physis demo · outcome=request deadline uses configured timeout in src/client.rs; constraint=PASS
 
-   world left at /tmp/physis-demo-3908567
+   world left at /tmp/physis-demo-1963709
 ```
 
 Two things survive scrutiny. First, the engine acts on a
 world and checks its own work — structurally, not in prose
 (callers, tests and the old path verified by edge;
 `semantic: false` in stage 3 is the honest lexical-embedder
-label).
+label). One of those checks is a **source** check: it proves the
+written timer call uses the configured timeout expression, not that
+the timeout fires — the fixture's `Timer::expired()` is a stub, and
+the real `cargo test` above is what executes behaviour.
 
 > **Recording:** `asciinema rec demo.cast`, then
 > `physis-hud` and `:cog change timeout handling`.
@@ -497,7 +471,7 @@ candidates, scores, backend and escalation.
 
 ## The TUI
 
-21 panes over one world — run `physis-hud` (`--path <dir>`
+35 panes over one world — run `physis-hud` (`--path <dir>`
 targets another; default `.`). The interesting ones:
 
 - **Cognition** — `:cog <line>` shows the decision
@@ -527,14 +501,17 @@ report (intelligence, embedder, escalation policy).
 
 ## The desktop
 
-`physis-gui` is the same world in a window — 22 tabs, opened on the
+`physis-gui` is the same world in a window — 25 tabs, opened on the
 directory you pass (`physis-gui --path .`). It is not a second engine: every
 pane reads the snapshot the CLI observes.
 
-- **Two depths.** Simple mode shows nine core tabs (overview, search,
-  context, notebook, editor, file manager, terminal, settings, help); the
-  header toggle moves to Advanced for all 22. Mode, last tab and recent
-  directories persist in `.physis/gui.json`.
+- **Two depths.** Simple mode shows five core tabs (overview, search,
+  context, notebook, editor); the header toggle moves to Advanced for all 25.
+  Mode, last tab and recent directories persist in `.physis/gui.json`.
+- **Execution evidence in the window.** The Traces tab shows the typed record
+  of a run — nested spans, timing, errors, scores — and the recorded failures
+  behind it, so `physis trace` and `physis fixture` are readable without a
+  terminal.
 - **Command palette.** `Ctrl+K` focuses the box with the old line selected.
   `:nb add|pin|rm|goal|run`, `:edit [path]`, `:fm [path]`, `:term`, `:win`,
   `:host`, `:usage` and the interview verbs all run from it; Tab completes
@@ -597,7 +574,7 @@ measurement; different scope, stated as such
 
 ## Knowledge without code
 
-157 primitive files ship with the release (123 primitives + 20
+168 primitive files ship with the release (134 primitives + 20
 recipes + 14 quiz — `physis interview`), installed beside the
 binary, so this works in an empty
 directory — no checkout, no setup:
@@ -616,16 +593,21 @@ On Linux x86_64 (64-bit):
 
 ```bash
 # 1. verify the release archive — every file, aborts on any mismatch
-tar -xzf physis-1.10.0-linux-x86_64.tar.gz
-cd physis-1.10.0-linux-x86_64
+tar -xzf physis-1.11.6-linux-x86_64.tar.gz
+cd physis-1.11.6-linux-x86_64
 sha256sum -c SHA256SUMS.txt
-./install.sh                        # → ~/.local/bin (or: ./install.sh /usr/local/bin)
-
 ./install.sh --dry-run              # the plan: where it writes, what it backs up, what it verifies — no network
-./install.sh
+./install.sh                        # → ~/.local/bin (or: ./install.sh /usr/local/bin)
 
 strace -f -e trace=network physis q "how do I build a queue" 2>&1 | grep -c connect   # 0 — proves it talks to nothing
 ```
+
+This archive is built in a pinned Ubuntu 22.04 builder, so its glibc floor is
+declared and measured: `physis` and `physis-hud` need `GLIBC_2.34`,
+`physis-gui` needs `GLIBC_2.35`. Debian 12 (2.36), Ubuntu 22.04 (2.35),
+RHEL 9 (2.34) and newer run it. The earlier 1.8.8 build on this page needed up
+to `GLIBC_2.43` and refused to start on any of those — if a distro reported
+`GLIBC_2.4x not found`, that was the reason, and this build is the fix.
 
 First minute, from any directory — not a Physis checkout; the
 corpus is found by a fixed-prefix fallback beside the binary:
@@ -636,19 +618,20 @@ physis demo                         # 7 stages, ends in stage-6 project tests �
 physis q "how do I build a queue"   # every line cites its primitive
 physis quiz kubernetes              # ask, then grade yourself
 physis-gui --path .                 # a window on the world already observed here; O re-observes
+physis-overlay --path .             # standalone hotkey overlay; also included in the Linux archive
 ```
 
 Each prior executable is retained as `~/.local/bin/physis.backup-<sha256>`,
 so a bad install is reversible without a reinstall. `install.sh` is
 offline: it verifies every bundled file against `SHA256SUMS.txt` — a
 missing manifest or a single mismatch aborts the install — then copies
-three binaries and the corpus. No network call. The archive carries
+four binaries and the corpus. No network call. The archive carries
 checksums only: no signatures ship with this release, and none are
 claimed.
 
-On Windows x86_64, the install is the zip instead — 1.8.4 ships Linux
-only, so the newest Windows build is `physis-1.8.3-windows-x86_64.zip`:
-unzip it anywhere and run `physis-gui.exe` from it. The same desktop,
+On Windows x86_64, the install is the zip instead:
+`physis-1.8.8-windows-x86_64.zip`. Unzip it anywhere and run
+`physis-gui.exe` from it. The same desktop,
 corpus and command line work as on Linux; the
 terminal tab is the one piece that cannot: it needs a POSIX pseudo-terminal
 (PTY) and refuses with the reason on Windows. `README-WINDOWS.txt` inside
@@ -662,13 +645,18 @@ installed copy: the zip runs in place; delete the folder to uninstall.
 | Price | free | €49 one-time founding (first 25 licences), €79 after |
 | For | you, reading and editing | your **agent**, in your editor |
 | The tools | you type them, see every receipt | it calls them automatically |
-| Surface | the full `physis serve` catalogue: 78 tool definitions — 76 advertised on `tools/list` (51 on the native tier) + 2 deprecated aliases still callable but off the wire list. The measured `tools/list` cost per tier is in [docs/MCP_SURFACE.md](https://github.com/ilPez00/physis-next/blob/main/docs/MCP_SURFACE.md) | 12 licensed, read-only tools for coding agents |
+| Surface | the full `physis serve` catalogue: 85 tool definitions — 83 advertised on `tools/list` (58 on the native tier) + 2 deprecated aliases still callable but off the wire list. The measured `tools/list` cost per tier is in [docs/MCP_SURFACE.md](https://github.com/ilPez00/physis-next/blob/main/docs/MCP_SURFACE.md) | 12 licensed, read-only tools for coding agents |
 | Caller recall | honest about gaps: method dispatch, instance calls, imported-package calls and Rust macros are withheld rather than guessed | improved — not claimed here without a number; see the licensed build |
 | Support | community | licensed support |
 
 The binaries here link more of the engine than the paid product does — the free tool is for a human at a terminal, the paid one is for an agent inside an editor. Same code path, different caller.
 
-Want the full engine source and the licensed cross-platform MCP server that calls these tools automatically from your editor? See [Physis Context MCP](https://praxisweb.xyz/physis) (commercial; licensing via [contact](mailto:pezzingiovanniantonio@gmail.com)) and physis-next (private — this repo is its public release).
+Want the licensed MCP server that an agent calls from inside your editor? The
+offer, the licence terms and the current purchase route are on the landing page:
+[praxisweb.xyz/physis](https://praxisweb.xyz/physis). The engine source is private
+and is not sold in this repository; this package is the free, binary-only
+giveaway, and `physis serve --stdio` here already speaks MCP if you want to wire
+an agent to it yourself.
 
 ## Where this is going
 
@@ -700,18 +688,22 @@ Stated plainly, because a tool that hides its edges is not worth trusting:
 - **No token-savings claim.** Earlier figures measured unlicensed
   binaries and were withdrawn; retrieval figures above are per-query
   measurements, not session-wide savings, and `tok` is a heuristic
-  content unit, not model tokens, not a bill.
+  content unit, not model tokens, not a bill. The frozen protocol's own verdict
+  is in "What the tokensave experiment measured" above, and it is a loss.
 - **No model ships in this binary** — `physis q`/interview
   run on the primitive corpus; the language surface is
   optional and off by default.
 
 ## License
 
-- The interview corpus (`corpus/*.prim`) and documentation are
-  licensed **Apache-2.0**.
-- The `physis`, `physis-hud` and `physis-gui` binaries are redistributable with
-  this package only, as-is, no reverse engineering — not
-  source-available; the engine source is the commercial product.
+Two grants, by file — see [docs/LICENSING.md](docs/LICENSING.md) for the table:
+
+- The interview corpus (`corpus/*.prim`), the documentation, `install.sh` and
+  `language-loop.py` are licensed **Apache-2.0** ([LICENSE](LICENSE)).
+- The `physis`, `physis-hud`, `physis-gui` and `physis-overlay` binaries are redistributable with
+  this package only, as-is, no reverse engineering — not source-available; the
+  engine source is the commercial product. Full terms:
+  [BINARY-LICENSE.txt](BINARY-LICENSE.txt).
 
 ## Changes
 
@@ -722,21 +714,3 @@ See [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
 If this is useful, star the repository and run `physis demo` on a
 repository you know — the failing check, not the feature list, is the
 interesting part.
-
-
-## Verified 2026-12-07
-
-On the 1.10.0 bytes above (built in the pinned Ubuntu 22.04 containers,
-glibc ≤ 2.35; host: air/omo):
-
-- Release archive + every bundled file: `sha256sum -c SHA256SUMS.txt` → all OK.
-- `physis demo --json`: PASS.
-- `physis q "how do I build a queue"`: answered with primitive citations
-  (`design.bounded-queue`, `rust.tokio-mpsc`, …).
-- Offline proof: same query under `strace -e trace=network` → 0 `connect`
-  calls, 0 `socket` calls.
-- Installer: scratch-prefix install over seeded dummy binaries → prior
-  binaries preserved as `.backup-<sha256>`, corpus installed (157
-  primitives), installed `physis --version` → 1.10.0.
-
-Method + full logs: portfolio audit verification log (private hub); reproduction commands in this README.

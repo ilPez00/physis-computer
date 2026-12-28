@@ -21,8 +21,11 @@ bounded-channel ↕  backpressure   ↕  worker-pool  ↕  semaphore ↕ load-sh
 | Directory | Objects | What it is |
 |---|---|---|
 | `k8s/` | 45 | Kubernetes workloads, networking, config/state, operations, control plane |
-| `rust/` | 38 | ownership, errors, sync, async/Tokio, HTTP, shutdown |
-| `design/` | 27 | cross-cutting architecture primitives (backpressure, idempotency, caching…) |
+| `rust/` | 44 | ownership, errors, sync, async/Tokio, HTTP, shutdown |
+| `design/` | 34 | cross-cutting architecture primitives (backpressure, idempotency, caching…) |
+| `english/` | 3 | instruction parsing, ambiguity handling and primitive resolution |
+| `gui/` | 4 | navigation, lenses, hotkeys and evidence-aware context |
+| `shell/` | 4 | filesystem, shell, Git and safe writing operations |
 | `recipes/` | 20 | compositions of primitives that answer architecture exercises |
 | `quiz/` | 14 | interview questions with the concepts they grade |
 | `CHEATSHEET.md` | — | generated one-line-per-primitive review sheet |
@@ -57,7 +60,7 @@ object.
 | Field | Required | Purpose |
 |---|---|---|
 | `id` | yes | stable id, dotted (`k8s.deployment.rolling-update`) |
-| `kind` | yes | `kubernetes` · `rust` · `design` · `recipe` · `quiz` |
+| `kind` | yes | `kubernetes` · `rust` · `design` · `english` · `gui` · `shell` · `recipe` · `quiz` |
 | `title` | yes | human label |
 | `aliases`, `tags` | — | retrieval vocabulary (weighted above prose) |
 | `questions` | — | interview questions this primitive answers directly |
@@ -90,9 +93,9 @@ name · one-line invariant · 30-second answer      ← default retrieval payloa
 2-minute answer · example · commands · sources    ← deep, loaded on demand
 ```
 
-Measured over the current corpus: 110 primitives cost ~9.0k tokens at the
-default depth and ~39.9k tokens deep — a 4.4× reduction on the surface that is
-actually retrieved. A single `:q` answer is budgeted (400 tokens by default,
+Measured with `physis interview` on the 168-object corpus: 11,451 tokens at
+default depth and 44,690 tokens deep. Do not reuse the historical 110-object
+measurements for the expanded corpus. A single `:q` answer is budgeted (400 tokens by default,
 `:arch` 600) and reports what it dropped, because an answer that silently
 exceeds its budget is not cheaper, just later.
 

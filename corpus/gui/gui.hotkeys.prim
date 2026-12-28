@@ -1,0 +1,20 @@
+id: gui.hotkeys
+kind: gui
+title: Keyboard hotkeys
+aliases: hotkeys, keyboard shortcuts, keybinding
+tags: gui, hotkeys, keyboard, keybinding
+commands: []
+invariant: |
+  A hotkey is only valid if the keybinding is registered; unregistered
+  hotkeys must not be taught as if they worked.
+when_to_use:
+  - "I want to know a keyboard shortcut for an action"
+avoid_when:
+  - "I am writing documentation for a keybinding that is not registered"
+answer_30s: Read the current keybinding from the HUD config; if it is not registered, say so. Never invent a key for an unregistered action.
+failure_modes:
+  - "Documenting a keybinding that is not actually registered"
+related:
+  - gui.context
+sources:
+  - apps/physis-hud (hotkey registration)

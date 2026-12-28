@@ -1,10 +1,8 @@
-staged_from=d1aefee66f753399183e8f07f8f45e3499fdb5aa
+staged_from=cb1ee4b90a31120e8bda17c81e9b8c20ab203264
 staged_state=clean
 engine_source=private (not included, by decision)
-qualification=Omo guarded CI 21/21 PASS provenance PASS (fullci27 at d1aefee66, receipt sha256 db6a79c4)
-linux_archive_sha256=14c98c56a4359e4681d232a46c84a6bd5c83c00b840538d0a35c126dfbe2fe96
-linux_build=bookworm container (max GLIBC_2.35), 9 binaries incl physis-platform-server
-windows_zip_sha256=3a452dc02917c4ae87dbd68dd5cf44ca9ac94c831785e444c97bb6c6249c7395
+qualification=Omo guarded CI 22/22 PASS provenance PASS (fullci at cb1ee4b90, receipt sha256 d480a20b)
+linux_archive_sha256=c09f5e1b9a116a0047f535018bd116b819841034a450b8184e189ec3ff305e38
+linux_build=ubuntu:22.04 container (max GLIBC_2.35), 9 binaries incl physis-platform-server
+windows_zip_sha256=da6cf6ab14aaf42420d383e57407d405ce3df8de11eecf247885a9802464c1d0
 windows_build=x86_64-pc-windows-gnu cross, Wine-verified
-sbom_components=670 (sha256 ea04b79d, at d1aefee66)
-tag=v1.11.4

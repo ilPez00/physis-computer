@@ -1,0 +1,25 @@
+id: shell.writing
+kind: shell
+title: Shell command writing
+aliases: bash command writing, quoting, redirection, pipeline
+tags: shell, bash, zsh, command, quoting, redirection, pipeline
+commands:
+  - bash -c 'echo hello world' => run a command that contains spaces or quotes
+invariant: |
+  The shell sees one logical command stream per line; quoting is the only
+  thing that joins tokens. A quoted string is passed to the command as one
+  argument.
+when_to_use:
+  - "I need to run a command that contains spaces, quotes, or special characters"
+avoid_when:
+  - "I want a prose explanation of shell syntax rather than a command"
+answer_30s: Use single quotes around strings that contain spaces; the shell passes the entire quoted string as one word to the command.
+answer_2m: |
+  Bash and zsh are mostly compatible for simple commands. The two shells differ
+  in [[ ]], arrays, and grep handling. When in doubt, test with both.
+failure_modes:
+  - "Unmatched quotes break the command before it runs"
+related:
+  - shell.bash-zsh
+sources:
+  - https://www.gnu.org/software/bash/manual/

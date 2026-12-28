@@ -1,0 +1,21 @@
+id: gui.lenses
+kind: gui
+title: Lens graph navigation
+aliases: lenses, graph lens, related, used_by, depends
+tags: gui, graph, lens, relationships
+commands:
+  - gui lens related symbol:foo => what directly relates to symbol:foo
+invariant: |
+  Lens edges are structural, not speculative; unrelated edges are reported as
+  absence, not silence.
+when_to_use:
+  - "I want to see the graph relationships around a symbol"
+avoid_when:
+  - "I do not know which symbol to start from"
+answer_30s: Lens edges are observed: related, used_by, depends_on, related_tests. Each edge carries a predicate, so the machine never fabricates undirected edges.
+failure_modes:
+  - "Defining relationships from memory instead of observed edges"
+related:
+  - gui.context
+sources:
+  - physis-query (relation kinds)

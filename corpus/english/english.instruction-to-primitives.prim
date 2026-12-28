@@ -1,0 +1,19 @@
+id: english.instruction-to-primitives
+kind: english
+title: Mapping instruction to primitive id
+aliases: instruction to primitive, intent to id, natural language
+tags: english, instruction, intent, primitive id, mapping
+commands: []
+invariant: |
+  The machine returns a primitive id plus its documented command, never a
+  command it invented.
+when_to_use:
+  - "I give a natural-language instruction and want the machine to choose a primitive"
+answer_30s: Match the intent keywords to primitive aliases/tags, return the primitive id, and show the documented command. Never invent a new command.
+failure_modes:
+  - "Guessing a command that no primitive defines"
+related:
+  - english.natural-language
+  - shell.writing
+sources:
+  - corpus/README.md (primitive catalogue contract)

@@ -55,7 +55,7 @@ refused rather than clobbering a concurrent edit. `u` undoes.
 
 File-granular: editing is per-file, not per-symbol.
 
-### Interview (18) — 157 primitives
+### Interview (18) — 168 primitives
 
 | Verb | Effect |
 |---|---|

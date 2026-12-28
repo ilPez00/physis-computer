@@ -1,0 +1,21 @@
+id: gui.context
+kind: gui
+title: GUI context packet
+aliases: context packet, gui context, receipts, budget
+tags: gui, context, receipts, budget, concentration
+commands: []
+invariant: |
+  The context packet is produced under a hard budget with receipts; the machine
+  must say what it dropped.
+when_to_use:
+  - "I want to know what the GUI is showing and why"
+avoid_when:
+  - "I assume a large context means more complete answers"
+answer_30s: The context packet lists every object that made the cut and the receipts proving why. Objects dropped for budget are named, not hidden.
+failure_modes:
+  - "Claiming a complete view when the packet was truncated"
+related:
+  - gui.tabs
+  - gui.lenses
+sources:
+  - physis-search (context compiler)

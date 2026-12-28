@@ -1,4 +1,4 @@
-# Physis Computer v1.11.4 — requirements
+# Physis Computer v1.11.6 — requirements
 
 ## Platform
 

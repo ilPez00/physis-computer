@@ -1,0 +1,20 @@
+id: gui.tabs
+kind: gui
+title: HUD tab navigation
+aliases: gui tabs, tab set, tab switching, view
+tags: gui, tabs, navigation, hud
+commands: []
+invariant: |
+  A tab switch changes what the world view shows; the machine must not claim
+  views from a tab it never opened.
+when_to_use:
+  - "I want to know what a tab does or what it shows"
+avoid_when:
+  - "I am about to switch a tab I have not inspected"
+answer_30s: Each tab sets the context packet: one tab shows the graph, one shows relations, one shows tests. Opening a tab and reading it gives the truth.
+failure_modes:
+  - "Claiming a view from a tab that was never opened"
+related:
+  - gui.context
+sources:
+  - apps/physis-hud (tab enum in sources)

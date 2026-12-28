@@ -1,0 +1,26 @@
+id: shell.git
+kind: shell
+title: Git operations
+aliases: git status, git add, git commit, git log, git push
+tags: shell, git, version control, commit, push
+commands:
+  - git status => what is the working tree state?
+invariant: |
+  Git operations are read-only first (status/log/diff); write operations
+  (add/commit/push) are capability-declared and refuse to run on a dirty
+  or unprotected tree.
+when_to_use:
+  - "I need to inspect or change the git working tree"
+avoid_when:
+  - "I might commit without understanding the diff"
+answer_30s: status and log read the tree without side effects. add and commit change history and are capability-declared. push sends history to a remote.
+answer_2m: |
+  failure_modes: missing identity (no user.name/user.email), dirty tree with
+  unstaged changes, push to a protected branch.
+failure_modes:
+  - "Committing with unstaged, un-reviewed changes"
+  - "Pushing to a protected branch without an upstream"
+related:
+  - shell.fs-ops
+sources:
+  - https://git-scm.com/book

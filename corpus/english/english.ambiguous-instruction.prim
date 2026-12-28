@@ -1,0 +1,18 @@
+id: english.ambiguous-instruction
+kind: english
+title: Ambiguous instruction abstention
+aliases: ambiguous instruction, unclear, abstain, ask clarification
+tags: english, instruction, ambiguity, abstain, clarification
+commands: []
+invariant: |
+  When an instruction is ambiguous, the machine abstains with a list of what it
+  could not disambiguate, rather than guessing.
+when_to_use:
+  - "I give an instruction with multiple plausible readings"
+answer_30s: Return the matched primitives and list the readings that were not disambiguated. Ask which reading is intended before executing.
+failure_modes:
+  - "Choosing the first plausible reading and executing"
+related:
+  - english.instruction-to-primitives
+sources:
+  - corpus/README.md (primitive catalogue contract)

@@ -1,4 +1,4 @@
-# Physis Computer v1.11.4 — quickstart
+# Physis Computer v1.11.6 — quickstart
 
 ## 1. Install (once)
 
@@ -10,7 +10,7 @@ bash install.sh
 "$HOME/.local/bin/physis" --version
 ```
 
-**Windows release ZIP:** extract it and run `bin-windows\physis-gui.exe`, or run `bin-windows\physis.exe --version` in a command prompt. The ZIP does not contain `install.bat`. For that installer, get the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.4); it copies the executables to `%LOCALAPPDATA%\Programs\Physis`. Version/help was spot-checked under Wine; native desktop interaction remains unverified.
+**Windows release ZIP:** extract it and run `bin-windows\physis-gui.exe`, or run `bin-windows\physis.exe --version` in a command prompt. The ZIP does not contain `install.bat`. For that installer, get the [tagged distribution tree](https://github.com/ilPez00/physis-computer/tree/v1.11.6); it copies the executables to `%LOCALAPPDATA%\Programs\Physis`. Version/help was spot-checked under Wine; native desktop interaction remains unverified.
 
 ## 2. First run — pick a surface
 

@@ -1,0 +1,27 @@
+id: shell.fs-ops
+kind: shell
+title: File operations
+aliases: cp, mv, mkdir, rm, file operations
+tags: shell, file, cp, mv, mkdir, rm, read-only
+commands:
+  - cp a b => copy a to b
+  - mv a b => move a to b
+  - mkdir -p dir => create directory dir
+invariant: |
+  Every file mutation must be capability-declared and read-only first; a
+  mutation that fails closed is a success, not a partial failure.
+when_to_use:
+  - "I need to copy, move, make, or remove files or directories"
+avoid_when:
+  - "I am about to overwrite a file that might be in use"
+answer_30s: cp for copy, mv for move, mkdir -p for directories, rm for remove. All mutations are capability-declared and read-only first.
+answer_2m: |
+  read-only-first means: stat the target, confirm it exists, then mutate. rm
+  and mv are destructive; they are refused unless explicitly granted.
+failure_modes:
+  - "Overwriting a target that should not be trampled"
+  - "Removing a directory while a process still holds a descriptor"
+related:
+  - shell.writing
+sources:
+  - coreutils documentation

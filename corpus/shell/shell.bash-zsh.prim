@@ -1,0 +1,24 @@
+id: shell.bash-zsh
+kind: shell
+title: Bash vs zsh drift points
+aliases: bash zsh differences, shell drift, shell compatibility
+tags: shell, bash, zsh, compatibility, [[ ]], arrays, grep
+commands:
+  - [[ "$x" == y ]] => is this a bash-or-zsh-ambiguous test?
+invariant: |
+  The same intent can resolve differently under bash and zsh; the machine must
+  say which shell it is invoking and report any drift point.
+when_to_use:
+  - "I am writing a command that uses [[ ]], arrays, or grep semantics"
+avoid_when:
+  - "I am writing a cross-shell-portable script that must avoid all drift points"
+answer_30s: Test the same command under both bash and zsh before shipping cross-shell scripts; report which shell you invoked.
+answer_2m: |
+  Drift points: [[ ]] differs in pattern matching and operators; arrays differ
+  in index base and expansion; grep differs in ERE vs basic regex.
+failure_modes:
+  - "Writing a cross-shell script without testing both shells"
+related:
+  - shell.writing
+sources:
+  - bash manual; zsh manual

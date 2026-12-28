@@ -4,6 +4,38 @@ All notable changes to **physis-computer** (the free, binary-only giveaway) are
 documented here. This file is staged into the public repository alongside the
 binaries; engine source is not — see the License section.
 
+## [1.11.6] — 2026-12-27
+
+- **Process comparison** — ask which of several complete ways to run a process package the recorded evidence actually satisfies. The first satisfied option wins; unknown evidence stays unknown unless an option is satisfied; competing evidence is never collapsed or invented.
+- **World inspector** — object actions and source history now come from the world itself, each action carrying an honest availability reason.
+
+## [1.11.0] — 2026-12-09
+
+The change-infrastructure line. This release makes a change a first-class,
+inspectable object and gives the GUI the contract to compose it:
+
+- **RealityPatch v0** — the versioned patch object end to end: CLI verbs, MCP
+  verbs, staged saga runs over named systems, and the earned-autonomy ladder
+  (L0–L5 computed from recorded work, never self-granted).
+- **Workbench contract (P25) + R1** — six typed, versioned structs
+  (`WorldDocument`, `SelectionRef`, `LensState`, `ViewSpec`, `PatchDraft`,
+  `ExecutionRun`); selection is data, lenses never mutate, a draft's only exit
+  is a compiled patch. The Contract lens renders the live UI state as those
+  structs.
+- **Projector (P20)** — learned replay scored against its own referee on real
+  dated data (EUR:USD December tail), with source-date conditioning.
+- **Analogy (P32)** — structural correspondence over mechanism signatures,
+  with the incorrect-equivalence rate as the headline metric; verdicts propose,
+  never authorize.
+- **Dependency visibility** — withheld MAY_CALL edges and the living-object
+  contract separate certain from uncertain dependents, never summing them.
+- **Opaque as-of repair** — opaque snapshot cuts rebuild from real observations,
+  so `graph-at --until-seq N` is no longer empty in opaque mode.
+- **Audit rehearsal** — the P28 runbook delivered end to end on customer-shaped
+  dirty exports; identity questions block loudly, economics are a band.
+
+Catalogue pin: **172 defined tools / 170 advertised** (2 deprecated aliases).
+
 ## [1.10.0] — 2026-12-07
 
 The 1.10 line. This entry records the release; it summarizes a large merged

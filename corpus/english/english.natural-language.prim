@@ -1,0 +1,18 @@
+id: english.natural-language
+kind: english
+title: Plain-English instruction scope
+aliases: english instruction, plain English, what does it mean
+tags: english, instruction, scope, ambiguity
+commands: []
+invariant: |
+  A plain-English instruction can name intent; it cannot invent a command that
+  is not already in the primitive catalogue.
+when_to_use:
+  - "I want to know whether a natural-language request is in scope"
+answer_30s: A command is in scope when a primitive already covers it. If no primitive covers the intent, the machine reports the gap and abstains.
+failure_modes:
+  - "Treating an out-of-scope request as a solvable command"
+related:
+  - english.instruction-to-primitives
+sources:
+  - corpus/README.md (primitive catalogue contract)
